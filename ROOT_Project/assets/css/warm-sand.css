@@ -349,6 +349,12 @@ select.glass-input option {
     background: #FFFFFF;
     color: var(--ws-ink);
 }
+select.form-select.glass-input {
+    padding-right: 2.5rem !important;
+    min-width: 215px;
+    height: 44px;
+    line-height: 1.3;
+}
 
 /* Safe contrast mapping for JS-injected utility classes inside Warm Sand surfaces */
 .warm-sand-body .glass-panel .text-white,
@@ -1470,22 +1476,32 @@ select.glass-input option {
     background: #FFFFFF;
 }
 .table-custom td, .table-custom th {
-    padding: 12px 10px;
+    padding: 10px 8px;
     vertical-align: middle;
     border: none;
 }
-.table-custom td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
-.table-custom td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+.table-custom td:first-child,
+.table-custom th:first-child {
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    padding-left: 14px !important;
+}
+.table-custom td:last-child,
+.table-custom th:last-child {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    padding-right: 14px !important;
+}
 
 .or-preview-box {
     font-family: var(--font-mono);
     background: var(--ws-sand-200);
     border: 1px solid var(--ws-divider);
     color: var(--ws-bronze-dark);
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: 8px;
-    font-size: 0.76rem;
-    max-width: 175px;
+    font-size: 0.74rem;
+    max-width: 145px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1497,9 +1513,9 @@ select.glass-input option {
     color: var(--ws-warning);
     border-radius: 8px;
     padding: 4px 8px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     cursor: pointer;
-    max-width: 280px;
+    max-width: 205px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
