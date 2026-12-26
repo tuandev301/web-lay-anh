@@ -692,6 +692,7 @@ public class tcController extends HttpServlet {
                 String albumNote = extractJsonField(albumJson, "note");
                 String albumThumb = extractJsonField(albumJson, "thumb");
                 int albumQty = extractJsonInt(albumJson, "qty", 0);
+                int maxSelect = extractJsonInt(albumJson, "maxSelect", 0);
                 String albumTime = extractJsonField(albumJson, "time");
                 if (albumTime == null || albumTime.isEmpty()) {
                     albumTime = java.time.Instant.now().toString();
@@ -712,7 +713,7 @@ public class tcController extends HttpServlet {
                     } catch (Exception ignored) {}
                 }
 
-                albumJson = "{\"id\":\"" + escapeJsonInner(targetId) + "\",\"name\":\"" + escapeJsonInner(albumName) + "\",\"clientPhone\":\"" + escapeJsonInner(clientPhone) + "\",\"note\":\"" + escapeJsonInner(albumNote) + "\",\"thumb\":\"" + escapeJsonInner(albumThumb) + "\",\"qty\":" + albumQty + ",\"time\":\"" + escapeJsonInner(albumTime) + "\"}";
+                albumJson = "{\"id\":\"" + escapeJsonInner(targetId) + "\",\"name\":\"" + escapeJsonInner(albumName) + "\",\"clientPhone\":\"" + escapeJsonInner(clientPhone) + "\",\"note\":\"" + escapeJsonInner(albumNote) + "\",\"thumb\":\"" + escapeJsonInner(albumThumb) + "\",\"qty\":" + albumQty + ",\"maxSelect\":" + maxSelect + ",\"time\":\"" + escapeJsonInner(albumTime) + "\"}";
 
                 int existingIdx = -1;
                 for (int i = 0; i < CUSTOM_ALBUMS.size(); i++) {
@@ -895,6 +896,29 @@ public class tcController extends HttpServlet {
             request.setAttribute("matchedOrderJson", matchedOrder.toJson(1));
         }
 
+        String matchedAlbumName = "";
+        int albumMaxSelect = 0;
+        if (folderId != null && !folderId.isEmpty()) {
+            for (String albJson : CUSTOM_ALBUMS) {
+                String aId = extractJsonField(albJson, "id");
+                String aFid = extractJsonField(albJson, "folderId");
+                if (folderId.equals(aId) || folderId.equals(aFid)) {
+                    matchedAlbumName = extractJsonField(albJson, "name");
+                    albumMaxSelect = extractJsonInt(albJson, "maxSelect", 0);
+                    break;
+                }
+            }
+        }
+        String reqLimit = request.getParameter("limit");
+        if (reqLimit != null && !reqLimit.trim().isEmpty()) {
+            try {
+                int parsedLim = Integer.parseInt(reqLimit.trim());
+                if (parsedLim > 0) albumMaxSelect = parsedLim;
+            } catch (Exception ignored) {}
+        }
+
+        request.setAttribute("matchedAlbumName", matchedAlbumName);
+        request.setAttribute("albumMaxSelect", albumMaxSelect);
         request.setAttribute("studioAlbums", CUSTOM_ALBUMS);
         request.setAttribute("dsAnh", filteredImages);
         request.setAttribute("currentId", folderId);

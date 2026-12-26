@@ -9,7 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/css/warm-sand.css?v=6">
+    <link rel="stylesheet" href="assets/css/warm-sand.css?v=7">
 </head>
 
 <body class="warm-sand-body">
@@ -251,9 +251,15 @@
                                     </div>
                                 </div>
 
-                                <div class="mb-4">
-                                    <label class="form-label text-white small fw-bold">4. Dặn Dò / Ghi Chú cho Album</label>
-                                    <input type="text" id="newAlbumNote" class="form-control glass-input" placeholder="Ví dụ: Khách chọn tối đa 20 tấm để photoshop...">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-8">
+                                        <label class="form-label text-white small fw-bold">4. Dặn Dò / Ghi Chú cho Album</label>
+                                        <input type="text" id="newAlbumNote" class="form-control glass-input" placeholder="Ví dụ: Chỉnh màu tự nhiên, trả ảnh trước thứ 7...">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-white small fw-bold">5. Giới hạn ảnh chọn (gói)</label>
+                                        <input type="number" min="0" id="newAlbumMaxSelect" class="form-control glass-input" placeholder="VD: 30 (0 = không giới hạn)">
+                                    </div>
                                 </div>
 
                                 <button type="submit" class="btn-apple w-100 justify-content-center py-3 fs-6" id="btnSubmitCreateAlbum">
@@ -488,9 +494,15 @@
                 <label class="form-label text-secondary small mb-1">Số điện thoại / Zalo khách (Tùy chọn):</label>
                 <input type="tel" id="quickAlbumPhone" class="form-control glass-input" placeholder="Để gửi tin nhắn Zalo...">
             </div>
-            <div class="mb-3">
-                <label class="form-label text-secondary small mb-1">Ghi chú cho album (Tùy chọn):</label>
-                <input type="text" id="quickAlbumNote" class="form-control glass-input" placeholder="VD: Gói VIP 50 ảnh, trả trước thứ 7...">
+            <div class="row g-2 mb-3">
+                <div class="col-8">
+                    <label class="form-label text-secondary small mb-1">Ghi chú cho album (Tùy chọn):</label>
+                    <input type="text" id="quickAlbumNote" class="form-control glass-input" placeholder="VD: Trả trước thứ 7...">
+                </div>
+                <div class="col-4">
+                    <label class="form-label text-secondary small mb-1">Giới hạn chọn:</label>
+                    <input type="number" min="0" id="quickAlbumMaxSelect" class="form-control glass-input" placeholder="VD: 30">
+                </div>
             </div>
             <div class="d-flex gap-2 mt-4">
                 <button type="button" class="btn btn-secondary flex-grow-1" onclick="closeAlbumCreateModal()">Hủy</button>
@@ -521,9 +533,15 @@
                 <label class="form-label text-secondary small mb-1">Số điện thoại / Zalo khách hàng:</label>
                 <input type="tel" id="editAlbumPhone" class="form-control glass-input" placeholder="0388...">
             </div>
-            <div class="mb-3">
-                <label class="form-label text-secondary small mb-1">Ghi chú album:</label>
-                <input type="text" id="editAlbumNote" class="form-control glass-input" placeholder="Ghi chú album...">
+            <div class="row g-2 mb-3">
+                <div class="col-8">
+                    <label class="form-label text-secondary small mb-1">Ghi chú album:</label>
+                    <input type="text" id="editAlbumNote" class="form-control glass-input" placeholder="Ghi chú album...">
+                </div>
+                <div class="col-4">
+                    <label class="form-label text-secondary small mb-1">Giới hạn chọn:</label>
+                    <input type="number" min="0" id="editAlbumMaxSelect" class="form-control glass-input" placeholder="0 = không giới hạn">
+                </div>
             </div>
             <div class="mb-3">
                 <label class="form-label text-secondary small mb-1">Link ảnh đại diện (Thumbnail URL - tùy chọn):</label>
@@ -1434,6 +1452,7 @@
             const albumName = document.getElementById("newAlbumName").value.trim();
             const clientPhone = document.getElementById("newAlbumClientPhone").value.trim();
             const albumNote = document.getElementById("newAlbumNote").value.trim();
+            const maxSelectVal = parseInt((document.getElementById("newAlbumMaxSelect")?.value || "0").trim(), 10) || 0;
             const btn = document.getElementById("btnSubmitCreateAlbum");
 
             const folderId = extractDriveFolderId(driveInput);
@@ -1451,7 +1470,7 @@
             if (host.includes("localhost") || host.includes("127.0.0.1")) {
                 host = "https://web-lay-anh-2jjf.onrender.com";
             }
-            const cleanUrl = host + "/?id=" + encodeURIComponent(folderId);
+            const cleanUrl = host + "/?id=" + encodeURIComponent(folderId) + (maxSelectVal > 0 ? "&limit=" + maxSelectVal : "");
 
             // Rút gọn link (ưu tiên is.gd)
             let shortUrl = cleanUrl;
@@ -1491,6 +1510,7 @@
                 note: albumNote,
                 thumb: autoThumb,
                 qty: autoQty,
+                maxSelect: maxSelectVal,
                 time: new Date().toISOString()
             };
 
@@ -1893,6 +1913,7 @@
             const albumName = document.getElementById("quickAlbumName").value.trim();
             const phone = document.getElementById("quickAlbumPhone").value.trim();
             const note = document.getElementById("quickAlbumNote").value.trim();
+            const maxSelectVal = parseInt((document.getElementById("quickAlbumMaxSelect")?.value || "0").trim(), 10) || 0;
             const btn = document.getElementById("btnQuickSubmitAlbum");
 
             const folderId = extractDriveFolderId(driveInput);
@@ -1931,6 +1952,7 @@
                 note: note,
                 thumb: autoThumb,
                 qty: autoQty,
+                maxSelect: maxSelectVal,
                 time: new Date().toISOString()
             };
 
@@ -1970,6 +1992,8 @@
             document.getElementById("editAlbumFolderId").value = album.id || "";
             document.getElementById("editAlbumPhone").value = album.clientPhone || "";
             document.getElementById("editAlbumNote").value = album.note || "";
+            const editMaxEl = document.getElementById("editAlbumMaxSelect");
+            if (editMaxEl) editMaxEl.value = album.maxSelect || "";
             document.getElementById("editAlbumThumb").value = album.thumb || "";
             document.getElementById("albumEditModal").classList.add("active");
         }
@@ -1988,6 +2012,7 @@
             const newId = extractDriveFolderId(document.getElementById("editAlbumFolderId").value.trim());
             const newPhone = document.getElementById("editAlbumPhone").value.trim();
             const newNote = document.getElementById("editAlbumNote").value.trim();
+            const newMaxSelect = parseInt((document.getElementById("editAlbumMaxSelect")?.value || "0").trim(), 10) || 0;
             const newThumb = document.getElementById("editAlbumThumb").value.trim();
 
             if (!newName) {
@@ -2003,6 +2028,7 @@
             album.id = newId;
             album.clientPhone = newPhone;
             album.note = newNote;
+            album.maxSelect = newMaxSelect;
             if (newThumb) album.thumb = newThumb;
 
             try {
@@ -2010,6 +2036,12 @@
             } catch (e) {}
 
             renderAlbums();
+
+            fetch("tcController?action=saveAlbum", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=UTF-8" },
+                body: JSON.stringify(album)
+            }).catch(e => console.warn("Lỗi cập nhật album lên server:", e));
 
             // Gửi cập nhật về Google Sheets
             if (album.rowIndex && SCRIPT_URL) {

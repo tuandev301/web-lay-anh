@@ -34,7 +34,7 @@
 
                         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
                         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=6">
+                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=7">
                     </head>
 
                     <body class="warm-sand-body">
@@ -68,6 +68,9 @@
                         <main class="container portal-main">
                             <% String curId = (String) request.getAttribute("currentId"); if (curId == null) curId = "";
                                String curFilter = (String) request.getAttribute("currentFilter"); if (curFilter == null) curFilter = "";
+                               String matchedAlbumName = (String) request.getAttribute("matchedAlbumName"); if (matchedAlbumName == null) matchedAlbumName = "";
+                               Integer albumMaxObj = (Integer) request.getAttribute("albumMaxSelect");
+                               int albumMaxSelectVal = (albumMaxObj != null) ? albumMaxObj : 0;
                                boolean hasCurrentAlbum = !curId.trim().isEmpty();
                             %>
 
@@ -75,8 +78,8 @@
                                 <!-- Active Album Editorial Header + Filter Form -->
                                 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                                     <div>
-                                        <p class="sec-eyebrow mb-1">Client Photo Delivery</p>
-                                        <h1 class="sec-heading mb-0" style="font-size: clamp(1.6rem, 2.8vw, 2.25rem);">Bộ Ảnh Google Drive</h1>
+                                        <p class="sec-eyebrow mb-1">Client Photo Delivery<%= albumMaxSelectVal > 0 ? " · Gói " + albumMaxSelectVal + " ảnh" : "" %></p>
+                                        <h1 class="sec-heading mb-0" style="font-size: clamp(1.6rem, 2.8vw, 2.25rem);"><%= !matchedAlbumName.trim().isEmpty() ? escapeHtml(matchedAlbumName) : "Bộ Ảnh Google Drive" %></h1>
                                     </div>
                                     <a href="/" class="editorial-btn-outline" style="padding: 9px 16px;">
                                         &larr; Đổi link khác
@@ -189,11 +192,26 @@
                                             <i class="bi bi-chat-left-dots me-1"></i> Ảnh có ghi chú <span id="badgeBtnShowNoted" class="badge bg-warning text-dark ms-1" style="display: none;">0</span>
                                         </button>
                                     </div>
-                                    <div class="d-flex align-items-center gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <select id="gallerySortSelect" class="ws-select-clean" style="height: 36px; line-height: 34px; min-width: 145px; font-size: 0.74rem;" onchange="applyGallerySort(this.value)" title="Sắp xếp ảnh">
+                                            <option value="default">Thứ tự gốc</option>
+                                            <option value="name-asc">Tên A &rarr; Z</option>
+                                            <option value="name-desc">Tên Z &rarr; A</option>
+                                            <option value="selected-first">Đã chọn lên đầu</option>
+                                        </select>
+                                        <button type="button" id="btnCompareToolbar" class="filter-pill-btn" onclick="openCompareModal()" title="So sánh 2 ảnh cạnh nhau">
+                                            <i class="bi bi-layout-split"></i> So sánh
+                                        </button>
+                                        <button type="button" id="btnDensity" class="filter-pill-btn" onclick="cycleGalleryDensity()" title="Đổi số cột hiển thị ảnh">
+                                            <i class="bi bi-grid-3x3-gap"></i> <span id="densityLabel">4 cột</span>
+                                        </button>
+                                        <button type="button" id="btnDarkGallery" class="filter-pill-btn" onclick="toggleDarkGallery()" title="Bật/tắt nền tối soi ảnh">
+                                            <i class="bi bi-moon"></i> <span class="d-none d-sm-inline">Nền tối</span>
+                                        </button>
                                         <button type="button" id="btnShare" class="filter-pill-btn" onclick="shortenAndCopyLink()">
                                             <i class="bi bi-share"></i> Chia sẻ link
                                         </button>
-                                        <form action="tcController" method="get" class="d-inline m-0">
+                                        <form action="tcController" method="get" class="d-inline m-0" onsubmit="showClientToast('Đang gom &amp; nén toàn bộ album từ Google Drive, tệp .zip sẽ tải xuống sau ít giây...', 5500);">
                                             <input type="hidden" name="txtLink" value="<%= escapeHtml(curId) %>">
                                             <input type="hidden" name="txtFilter" value="<%= escapeHtml(curFilter) %>">
                                             <button type="submit" name="action" value="download" class="editorial-btn-primary" style="padding: 9px 16px;">
@@ -230,9 +248,9 @@
                                     </div>
                                 </div>
 
-                                <!-- Sharp 3:4 Editorial Portrait Grid (4 cols desktop / 2 cols mobile) -->
-                                <div class="row g-3 g-md-4" id="galleryContainer">
-                                    <div id="noSearchResultMsg" class="col-12 py-5 text-center" style="display: none;">
+                                <!-- Sharp 3:4 Editorial Portrait Grid (Density & Content-Visibility Optimized) -->
+                                <div class="gallery-grid-wrap cols-d-4" id="galleryContainer">
+                                    <div id="noSearchResultMsg" class="py-5 text-center" style="display: none;">
                                         <div class="editorial-card p-5 d-inline-block">
                                             <i class="bi bi-search fs-2 mb-2 d-block" style="color: var(--ws-bronze);"></i>
                                             <h5 class="font-editorial fw-bold" style="color: var(--ws-ink);">Không tìm thấy ảnh phù hợp</h5>
@@ -243,7 +261,7 @@
                                         ImageModel img = list.get(i);
                                         boolean isAboveFold = (i < 8);
                                     %>
-                                        <div class="col-6 col-md-4 col-lg-3">
+                                        <div class="gallery-col-item" data-orig-idx="<%= i %>">
                                             <div class="photo-card" id="card-<%= i %>"
                                                 data-name="<%= escapeHtml(img.name) %>"
                                                 data-link="<%= escapeHtml(img.link) %>"
@@ -286,34 +304,47 @@
 
                                 <!-- Floating Selection Dock -->
                                 <div class="floating-bar" id="floatingBar">
-                                    <div class="selected-info d-flex align-items-center">
-                                        <span class="d-none d-sm-inline me-1">Đã chọn:</span>
-                                        <span class="px-2 py-1 fw-bold fs-6 me-1" style="background: var(--ws-sand-300); color: var(--ws-ink);" id="selectedCount">0</span>
-                                        <span class="small" style="color: rgba(247, 244, 240, 0.78);">ảnh</span>
-                                        <button type="button" class="btn btn-link p-0 ms-2 text-decoration-none" style="color: rgba(247, 244, 240, 0.7);" onclick="clearSelection()" title="Bỏ chọn tất cả">
-                                            <i class="bi bi-x-circle-fill" style="font-size: 1rem;"></i>
-                                        </button>
-                                    </div>
+                                    <div class="floating-bar-inner">
+                                        <div class="floating-progress-track" id="floatingProgressTrack" style="display: none;">
+                                            <div class="floating-progress-fill" id="floatingProgressFill"></div>
+                                        </div>
+                                        <div class="floating-bar-main">
+                                            <div class="selected-info d-flex align-items-center">
+                                                <span class="d-none d-sm-inline me-1">Đã chọn:</span>
+                                                <span class="px-2 py-1 fw-bold fs-6 me-1" style="background: var(--ws-sand-300); color: var(--ws-ink);" id="selectedCount">0</span>
+                                                <span id="floatingLimitBadge" class="limit-status-pill me-1" style="display: none;"></span>
+                                                <span class="small" id="floatingUnitText" style="color: rgba(247, 244, 240, 0.78);">ảnh</span>
+                                                <button type="button" class="btn btn-link p-0 ms-2 text-decoration-none" style="color: rgba(247, 244, 240, 0.7);" onclick="clearSelection()" title="Bỏ chọn tất cả">
+                                                    <i class="bi bi-x-circle-fill" style="font-size: 1rem;"></i>
+                                                </button>
+                                            </div>
 
-                                    <div class="btn-group-actions">
-                                        <button type="button" class="btn btn-sm btn-outline-light btn-icon-mobile" onclick="copyOrSearchString()" title="Sao chép cú pháp Windows Explorer (OR)">
-                                            <i class="bi bi-clipboard-check"></i>
-                                            <span class="ms-1 d-none d-md-inline">Copy mã OR</span>
-                                        </button>
+                                            <div class="btn-group-actions">
+                                                <button type="button" id="btnCompareDock" class="btn btn-sm btn-outline-light btn-icon-mobile" onclick="openCompareModal()" title="So sánh 2 ảnh đã chọn">
+                                                    <i class="bi bi-layout-split"></i>
+                                                    <span class="ms-1 d-none d-md-inline">So sánh</span>
+                                                </button>
 
-                                        <form action="tcController" method="post" id="downloadSelectedForm" class="d-inline m-0">
-                                            <input type="hidden" name="action" value="downloadSelected">
-                                            <input type="hidden" name="selectedData" id="hiddenDataInput">
-                                            <input type="hidden" name="folderIdForLog" value="<%= escapeHtml(curId) %>">
-                                            <button type="button" id="btnSubmitDownload" onclick="submitDownloadSelected()" class="btn btn-neo btn-primary-glow btn-icon-mobile" title="Tải các ảnh đã chọn">
-                                                <i id="dlBtnIcon" class="bi bi-download"></i>
-                                                <span id="dlBtnText" class="ms-1 d-none d-md-inline">Tải Đã Chọn</span>
-                                            </button>
-                                        </form>
+                                                <button type="button" class="btn btn-sm btn-outline-light btn-icon-mobile" onclick="copyOrSearchString()" title="Sao chép cú pháp Windows Explorer (OR)">
+                                                    <i class="bi bi-clipboard-check"></i>
+                                                    <span class="ms-1 d-none d-md-inline">Copy mã OR</span>
+                                                </button>
 
-                                        <button type="button" class="btn-chot-order text-nowrap" onclick="openOrderModal()">
-                                            <i class="bi bi-check2-circle"></i> Chốt danh sách
-                                        </button>
+                                                <form action="tcController" method="post" id="downloadSelectedForm" class="d-inline m-0">
+                                                    <input type="hidden" name="action" value="downloadSelected">
+                                                    <input type="hidden" name="selectedData" id="hiddenDataInput">
+                                                    <input type="hidden" name="folderIdForLog" value="<%= escapeHtml(curId) %>">
+                                                    <button type="button" id="btnSubmitDownload" onclick="submitDownloadSelected()" class="btn btn-neo btn-primary-glow btn-icon-mobile" title="Tải các ảnh đã chọn">
+                                                        <i id="dlBtnIcon" class="bi bi-download"></i>
+                                                        <span id="dlBtnText" class="ms-1 d-none d-md-inline">Tải Đã Chọn</span>
+                                                    </button>
+                                                </form>
+
+                                                <button type="button" class="btn-chot-order text-nowrap" onclick="openOrderModal()">
+                                                    <i class="bi bi-check2-circle"></i> Chốt danh sách
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -429,6 +460,9 @@
                                     <span class="modal-img-name" id="modalImgName">Tên ảnh.jpg</span>
                                 </div>
                                 <div class="modal-top-actions">
+                                    <button type="button" class="btn-tool" onclick="openCompareFromViewer()" title="So sánh ảnh này cạnh ảnh khác">
+                                        <i class="bi bi-layout-split"></i>
+                                    </button>
                                     <span id="zoomBadge" class="modal-img-counter d-none d-sm-inline-block">100%</span>
                                     <button type="button" class="btn-tool" onclick="closeModal()" title="Đóng (Esc)">
                                         <i class="bi bi-x-lg"></i>
@@ -468,6 +502,56 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- ==================================================== -->
+                        <!-- SIDE-BY-SIDE COMPARE MODAL (#compareModal)           -->
+                        <!-- ==================================================== -->
+                        <div id="compareModal" class="compare-modal">
+                            <div class="compare-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-layout-split" style="color: #A68A64; font-size: 1.1rem;"></i>
+                                    <span class="font-editorial fs-5">So Sánh 2 Ảnh Cạnh Nhau</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button type="button" class="filter-pill-btn py-1 px-2" style="background: #232323; border-color: #3A3A3A; color: #F4F1EC; font-size: 0.72rem;" onclick="selectBothCompare()">
+                                        <i class="bi bi-check-all"></i> Chọn cả 2
+                                    </button>
+                                    <button type="button" class="btn-tool" onclick="closeCompareModal()" title="Đóng (Esc)">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="compare-grid">
+                                <div class="compare-pane" id="comparePane0">
+                                    <div class="compare-pane-media">
+                                        <button type="button" class="compare-nav prev" onclick="stepComparePane(0, -1)" title="Ảnh trước"><i class="bi bi-chevron-left"></i></button>
+                                        <img id="compareImg0" src="" alt="Compare Left">
+                                        <button type="button" class="compare-nav next" onclick="stepComparePane(0, 1)" title="Ảnh sau"><i class="bi bi-chevron-right"></i></button>
+                                    </div>
+                                    <div class="compare-pane-bar">
+                                        <span class="compare-pane-name" id="compareName0">Ảnh 1</span>
+                                        <button type="button" id="compareSelectBtn0" class="btn btn-sm btn-outline-light py-1 px-3" onclick="toggleCompareSelect(0)">
+                                            Chọn
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="compare-pane" id="comparePane1">
+                                    <div class="compare-pane-media">
+                                        <button type="button" class="compare-nav prev" onclick="stepComparePane(1, -1)" title="Ảnh trước"><i class="bi bi-chevron-left"></i></button>
+                                        <img id="compareImg1" src="" alt="Compare Right">
+                                        <button type="button" class="compare-nav next" onclick="stepComparePane(1, 1)" title="Ảnh sau"><i class="bi bi-chevron-right"></i></button>
+                                    </div>
+                                    <div class="compare-pane-bar">
+                                        <span class="compare-pane-name" id="compareName1">Ảnh 2</span>
+                                        <button type="button" id="compareSelectBtn1" class="btn btn-sm btn-outline-light py-1 px-3" onclick="toggleCompareSelect(1)">
+                                            Chọn
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="wsClientToast" class="ws-client-toast"></div>
 
                         <!-- Order Confirmation Modal (Sharp Editorial Surface) -->
                         <div id="orderModal" class="custom-modal-backdrop" onclick="closeOrderModal(event)">
@@ -590,6 +674,10 @@
                             const NOTES_STORAGE_KEY = "photo_notes_" + FOLDER_ID;
                             const STUDIO_ZALO_PHONE = "0388520391";
                             const STUDIO_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziBHUHWExJRpDh4Y_SSPNtMjl9NPaM80nql9nRwakg3TViR4dXy4EeCD9GS_9nkV1m/exec";
+                            const SERVER_ALBUM_LIMIT = <%= albumMaxSelectVal %>;
+                            let ALBUM_MAX_LIMIT = SERVER_ALBUM_LIMIT;
+                            let hasWarnedOverLimit = false;
+                            const hdPreloadCache = new Set();
 
                             let selectedItems = new Set();
                             let photoNotes = {};
@@ -875,7 +963,7 @@
                                 if (foundIdx !== -1) {
                                     const card = document.getElementById("card-" + foundIdx);
                                     if (card) {
-                                        const col = card.closest('.col-6, .col-md-4, .col-lg-2');
+                                        const col = card.closest('.gallery-col-item, .col-6, .col-md-4, .col-lg-3, .col-lg-2');
                                         if (col && col.classList.contains('d-none')) {
                                             col.classList.remove('d-none');
                                         }
@@ -992,6 +1080,7 @@
                                     console.warn("Lỗi xử lý picks từ URL:", e);
                                 }
 
+                                try { initGalleryUxControls(); } catch (e) { console.warn("Lỗi initGalleryUxControls:", e); }
                                 try { updateFloatingBar(); } catch (e) { console.warn("Lỗi updateFloatingBar:", e); }
                                 try { initZoomAndGestures(); } catch (e) { console.warn("Lỗi initZoomAndGestures:", e); }
                                 try { initKeyboardShortcuts(); } catch (e) { console.warn("Lỗi initKeyboardShortcuts:", e); }
@@ -1006,6 +1095,8 @@
                                         if (picks) newSearch += '&picks=' + encodeURIComponent(picks);
                                         const curOid = urlParams.get('orderId');
                                         if (curOid) newSearch += '&orderId=' + encodeURIComponent(curOid);
+                                        const curLim = urlParams.get('limit');
+                                        if (curLim) newSearch += '&limit=' + encodeURIComponent(curLim);
                                         window.history.replaceState(null, '', cleanPath + newSearch);
                                     } catch (e) {
                                         console.warn("Lỗi cập nhật URL:", e);
@@ -1348,6 +1439,7 @@
 
                                 // 2. Tải ngầm ảnh độ nét cao (HD) rồi chuyển sang mượt mà không làm lệch 1 pixel
                                 const highResUrl = imgData.hdLink || imgData.link;
+                                hdPreloadCache.add(highResUrl);
                                 const hdPreload = new Image();
                                 hdPreload.src = highResUrl;
                                 hdPreload.onload = function () {
@@ -1356,6 +1448,7 @@
                                         fitModalImage(this.naturalWidth, this.naturalHeight);
                                     }
                                 };
+                                preloadAdjacentImages(currentImageIndex);
 
                                 // Link tải 1 ảnh trực tiếp nếu có
                                 if (dlBtn) {
@@ -1463,6 +1556,11 @@
                                         return;
                                     }
 
+                                    const cmpEl = document.getElementById("compareModal");
+                                    if (cmpEl && cmpEl.classList.contains("show")) {
+                                        if (event.key === "Escape") closeCompareModal();
+                                        return;
+                                    }
                                     const isModalOpen = document.getElementById("imgModal").classList.contains("show");
                                     if (!isModalOpen) return;
 
@@ -1503,6 +1601,10 @@
                                 } else {
                                     card.classList.add('selected');
                                     selectedItems.add(card);
+                                    if (ALBUM_MAX_LIMIT > 0 && selectedItems.size > ALBUM_MAX_LIMIT && !hasWarnedOverLimit) {
+                                        hasWarnedOverLimit = true;
+                                        showClientToast("Bạn đã chọn " + selectedItems.size + "/" + ALBUM_MAX_LIMIT + " ảnh (vượt +" + (selectedItems.size - ALBUM_MAX_LIMIT) + " ảnh chọn thêm ngoài gói).", 4200);
+                                    }
                                 }
                                 updateFloatingBar();
                                 saveSelectionToStorage();
@@ -1522,6 +1624,10 @@
                                 if (!card.classList.contains('selected')) {
                                     card.classList.add('selected');
                                     selectedItems.add(card);
+                                    if (ALBUM_MAX_LIMIT > 0 && selectedItems.size > ALBUM_MAX_LIMIT && !hasWarnedOverLimit) {
+                                        hasWarnedOverLimit = true;
+                                        showClientToast("Bạn đã chọn " + selectedItems.size + "/" + ALBUM_MAX_LIMIT + " ảnh (vượt +" + (selectedItems.size - ALBUM_MAX_LIMIT) + " ảnh chọn thêm ngoài gói).", 4200);
+                                    }
                                     saveSelectionToStorage();
                                 }
                             }
@@ -1559,24 +1665,51 @@
                                 if (isShowingSelectedOnly) toggleShowSelectedOnly();
                             }
 
-                            // Cập nhật giao diện thanh tải nổi (Floating Bar) giống Google Drive
+                            // Cập nhật giao diện thanh tải nổi (Floating Bar) + tiến độ gói ảnh
                             function updateFloatingBar() {
                                 const bar = document.getElementById('floatingBar');
                                 if (!bar) return;
                                 const count = selectedItems.size;
                                 document.getElementById('selectedCount').innerText = count;
 
+                                const limitBadge = document.getElementById('floatingLimitBadge');
+                                const progTrack = document.getElementById('floatingProgressTrack');
+                                const progFill = document.getElementById('floatingProgressFill');
+                                const unitText = document.getElementById('floatingUnitText');
+
+                                if (ALBUM_MAX_LIMIT > 0) {
+                                    if (progTrack && progFill) {
+                                        progTrack.style.display = 'block';
+                                        const pct = Math.min(100, Math.round((count / ALBUM_MAX_LIMIT) * 100));
+                                        progFill.style.width = pct + '%';
+                                        progFill.className = 'floating-progress-fill' + (count > ALBUM_MAX_LIMIT ? ' is-over' : (count === ALBUM_MAX_LIMIT ? ' is-full' : ''));
+                                    }
+                                    if (limitBadge) {
+                                        limitBadge.style.display = 'inline-block';
+                                        if (count > ALBUM_MAX_LIMIT) {
+                                            limitBadge.className = 'limit-status-pill is-over me-1';
+                                            limitBadge.innerText = '/ ' + ALBUM_MAX_LIMIT + ' (+' + (count - ALBUM_MAX_LIMIT) + ' thêm)';
+                                        } else {
+                                            limitBadge.className = 'limit-status-pill me-1';
+                                            limitBadge.innerText = '/ ' + ALBUM_MAX_LIMIT;
+                                        }
+                                    }
+                                    if (unitText) unitText.style.display = 'none';
+                                } else {
+                                    if (progTrack) progTrack.style.display = 'none';
+                                    if (limitBadge) limitBadge.style.display = 'none';
+                                    if (unitText) unitText.style.display = 'inline';
+                                }
+
                                 const dlIcon = document.getElementById('dlBtnIcon');
                                 const dlText = document.getElementById('dlBtnText');
                                 const dlBtn = document.getElementById('btnSubmitDownload');
 
                                 if (count === 1) {
-                                    // Khi chọn đúng 1 ảnh: tải trực tiếp file đơn
                                     dlIcon.className = "bi bi-download me-2";
                                     dlText.innerText = "Tải 1 ảnh (Trực tiếp)";
                                     dlBtn.className = "btn btn-neo btn-primary-glow text-nowrap";
                                 } else {
-                                    // Khi chọn nhiều ảnh: nén ZIP tốc độ cao
                                     dlIcon.className = "bi bi-file-earmark-zip-fill me-2";
                                     dlText.innerText = "Tải " + count + " ảnh (Nén ZIP)";
                                     dlBtn.className = "btn btn-neo btn-success-glow text-nowrap";
@@ -1597,8 +1730,222 @@
                                     if (link) dataString += name + "###SEP###" + link + "###ROW###";
                                 });
 
+                                const btn = document.getElementById('btnSubmitDownload');
+                                if (btn) {
+                                    btn.disabled = true;
+                                    setTimeout(() => { btn.disabled = false; }, 4000);
+                                }
+                                showClientToast("Đang gom & nén " + selectedItems.size + " ảnh từ Google Drive, tệp sẽ tải xuống sau ít giây...", 5000);
+
                                 document.getElementById('hiddenDataInput').value = dataString;
                                 document.getElementById('downloadSelectedForm').submit();
+                            }
+
+                            let clientToastTimer = null;
+                            function showClientToast(msg, durationMs = 3200) {
+                                const el = document.getElementById('wsClientToast');
+                                if (!el) return;
+                                el.innerText = msg;
+                                el.classList.add('show');
+                                if (clientToastTimer) clearTimeout(clientToastTimer);
+                                clientToastTimer = setTimeout(() => el.classList.remove('show'), durationMs);
+                            }
+
+                            function preloadAdjacentImages(idx) {
+                                if (typeof allImagesData === 'undefined' || !allImagesData.length) return;
+                                [idx + 1, idx - 1].forEach(nIdx => {
+                                    if (nIdx >= 0 && nIdx < allImagesData.length) {
+                                        const url = allImagesData[nIdx].hdLink || allImagesData[nIdx].thumbLink;
+                                        if (url && !hdPreloadCache.has(url)) {
+                                            hdPreloadCache.add(url);
+                                            const img = new Image();
+                                            img.src = url;
+                                        }
+                                    }
+                                });
+                            }
+
+                            function initGalleryUxControls() {
+                                const urlParams = new URLSearchParams(window.location.search);
+                                const urlLimit = parseInt(urlParams.get('limit') || '0', 10);
+                                if (urlLimit > 0) ALBUM_MAX_LIMIT = urlLimit;
+
+                                if (localStorage.getItem('dark_gallery_mode') === '1') {
+                                    document.body.classList.add('dark-gallery');
+                                    const darkBtn = document.getElementById('btnDarkGallery');
+                                    if (darkBtn) {
+                                        darkBtn.classList.add('active');
+                                        darkBtn.innerHTML = '<i class="bi bi-sun"></i> <span class="d-none d-sm-inline">Nền sáng</span>';
+                                    }
+                                }
+                                applySavedDensity();
+                            }
+
+                            function toggleDarkGallery() {
+                                const isDark = document.body.classList.toggle('dark-gallery');
+                                localStorage.setItem('dark_gallery_mode', isDark ? '1' : '0');
+                                const darkBtn = document.getElementById('btnDarkGallery');
+                                if (darkBtn) {
+                                    darkBtn.classList.toggle('active', isDark);
+                                    darkBtn.innerHTML = isDark
+                                        ? '<i class="bi bi-sun"></i> <span class="d-none d-sm-inline">Nền sáng</span>'
+                                        : '<i class="bi bi-moon"></i> <span class="d-none d-sm-inline">Nền tối</span>';
+                                }
+                            }
+
+                            const desktopDensities = [4, 6, 3];
+                            const mobileDensities = [2, 3];
+                            function applySavedDensity() {
+                                const grid = document.getElementById('galleryContainer');
+                                const lbl = document.getElementById('densityLabel');
+                                if (!grid) return;
+                                const isMob = window.innerWidth <= 768;
+                                grid.classList.remove('cols-d-3', 'cols-d-4', 'cols-d-6', 'cols-m-2', 'cols-m-3');
+                                if (isMob) {
+                                    const mCols = parseInt(localStorage.getItem('gallery_density_mobile') || '2', 10);
+                                    const val = mobileDensities.includes(mCols) ? mCols : 2;
+                                    grid.classList.add('cols-m-' + val);
+                                    if (lbl) lbl.innerText = val + ' cột';
+                                } else {
+                                    const dCols = parseInt(localStorage.getItem('gallery_density_desktop') || '4', 10);
+                                    const val = desktopDensities.includes(dCols) ? dCols : 4;
+                                    grid.classList.add('cols-d-' + val);
+                                    if (lbl) lbl.innerText = val + ' cột';
+                                }
+                            }
+
+                            function cycleGalleryDensity() {
+                                const isMob = window.innerWidth <= 768;
+                                if (isMob) {
+                                    const cur = parseInt(localStorage.getItem('gallery_density_mobile') || '2', 10);
+                                    const next = mobileDensities[(mobileDensities.indexOf(cur) + 1) % mobileDensities.length];
+                                    localStorage.setItem('gallery_density_mobile', String(next));
+                                } else {
+                                    const cur = parseInt(localStorage.getItem('gallery_density_desktop') || '4', 10);
+                                    const next = desktopDensities[(desktopDensities.indexOf(cur) + 1) % desktopDensities.length];
+                                    localStorage.setItem('gallery_density_desktop', String(next));
+                                }
+                                applySavedDensity();
+                            }
+
+                            const naturalCollator = new Intl.Collator('vi', { numeric: true, sensitivity: 'base' });
+                            function applyGallerySort(mode) {
+                                const grid = document.getElementById('galleryContainer');
+                                if (!grid) return;
+                                const cols = Array.from(grid.querySelectorAll(':scope > .gallery-col-item'));
+                                cols.sort((a, b) => {
+                                    if (mode === 'default') {
+                                        return parseInt(a.getAttribute('data-orig-idx'), 10) - parseInt(b.getAttribute('data-orig-idx'), 10);
+                                    }
+                                    const cardA = a.querySelector('.photo-card');
+                                    const cardB = b.querySelector('.photo-card');
+                                    const nameA = cardA ? (cardA.getAttribute('data-name') || '') : '';
+                                    const nameB = cardB ? (cardB.getAttribute('data-name') || '') : '';
+                                    if (mode === 'selected-first') {
+                                        const selA = cardA && cardA.classList.contains('selected') ? 1 : 0;
+                                        const selB = cardB && cardB.classList.contains('selected') ? 1 : 0;
+                                        if (selA !== selB) return selB - selA;
+                                        return parseInt(a.getAttribute('data-orig-idx'), 10) - parseInt(b.getAttribute('data-orig-idx'), 10);
+                                    }
+                                    return mode === 'name-desc'
+                                        ? naturalCollator.compare(nameB, nameA)
+                                        : naturalCollator.compare(nameA, nameB);
+                                });
+                                cols.forEach(c => grid.appendChild(c));
+                            }
+
+                            let compareIndices = [0, 1];
+                            function openCompareFromViewer() {
+                                closeModal();
+                                openCompareModal(currentImageIndex);
+                            }
+
+                            function openCompareModal(anchorIdx) {
+                                if (typeof allImagesData === 'undefined' || allImagesData.length < 2) {
+                                    showClientToast("Album cần ít nhất 2 ảnh để so sánh!", 2600);
+                                    return;
+                                }
+                                if (typeof anchorIdx === 'number' && anchorIdx >= 0) {
+                                    compareIndices = [anchorIdx, (anchorIdx + 1) % allImagesData.length];
+                                } else {
+                                    const selIdx = [];
+                                    selectedItems.forEach(c => {
+                                        const m = c.id.match(/card-(\d+)/);
+                                        if (m) selIdx.push(parseInt(m[1], 10));
+                                    });
+                                    if (selIdx.length >= 2) {
+                                        compareIndices = [selIdx[0], selIdx[1]];
+                                    } else if (selIdx.length === 1) {
+                                        compareIndices = [selIdx[0], (selIdx[0] + 1) % allImagesData.length];
+                                    } else {
+                                        compareIndices = [0, 1];
+                                    }
+                                }
+                                renderComparePane(0);
+                                renderComparePane(1);
+                                const modal = document.getElementById('compareModal');
+                                if (modal) {
+                                    modal.classList.add('show');
+                                    document.body.style.overflow = 'hidden';
+                                }
+                            }
+
+                            function closeCompareModal() {
+                                const modal = document.getElementById('compareModal');
+                                if (modal) modal.classList.remove('show');
+                                document.body.style.overflow = 'auto';
+                            }
+
+                            function renderComparePane(pane) {
+                                const idx = compareIndices[pane];
+                                const imgData = allImagesData[idx];
+                                if (!imgData) return;
+                                const imgEl = document.getElementById('compareImg' + pane);
+                                const nameEl = document.getElementById('compareName' + pane);
+                                const btnEl = document.getElementById('compareSelectBtn' + pane);
+                                const paneEl = document.getElementById('comparePane' + pane);
+                                const card = document.getElementById(imgData.cardId);
+
+                                if (imgEl) {
+                                    imgEl.src = imgData.thumbLink;
+                                    const hi = new Image();
+                                    hi.src = imgData.hdLink || imgData.link;
+                                    hi.onload = () => { if (compareIndices[pane] === idx) imgEl.src = hi.src; };
+                                }
+                                if (nameEl) nameEl.innerText = (idx + 1) + '. ' + imgData.name;
+                                const isSel = card && card.classList.contains('selected');
+                                if (paneEl) paneEl.classList.toggle('is-selected', !!isSel);
+                                if (btnEl) {
+                                    btnEl.className = isSel ? 'btn btn-sm btn-neo btn-primary-glow py-1 px-3' : 'btn btn-sm btn-outline-light py-1 px-3';
+                                    btnEl.innerHTML = isSel ? '<i class="bi bi-check-circle-fill me-1"></i> Đang chọn' : '<i class="bi bi-circle me-1"></i> Chọn ảnh';
+                                }
+                            }
+
+                            function stepComparePane(pane, delta) {
+                                if (!allImagesData.length) return;
+                                compareIndices[pane] = (compareIndices[pane] + delta + allImagesData.length) % allImagesData.length;
+                                renderComparePane(pane);
+                            }
+
+                            function toggleCompareSelect(pane) {
+                                const imgData = allImagesData[compareIndices[pane]];
+                                const card = imgData ? document.getElementById(imgData.cardId) : null;
+                                if (card) {
+                                    toggleCardSelection(card);
+                                    renderComparePane(pane);
+                                }
+                            }
+
+                            function selectBothCompare() {
+                                [0, 1].forEach(p => {
+                                    const imgData = allImagesData[compareIndices[p]];
+                                    const card = imgData ? document.getElementById(imgData.cardId) : null;
+                                    if (card && !card.classList.contains('selected')) {
+                                        selectCard(card);
+                                    }
+                                    renderComparePane(p);
+                                });
+                                updateFloatingBar();
                             }
 
                             function saveSelectionToStorage() {
@@ -2060,7 +2407,7 @@
                                     }
                                 });
 
-                                document.getElementById("modalSelectedCountBadge").innerText = selectedItems.size + " ảnh";
+                                document.getElementById("modalSelectedCountBadge").innerText = ALBUM_MAX_LIMIT > 0 ? (selectedItems.size + " / " + ALBUM_MAX_LIMIT + " ảnh") : (selectedItems.size + " ảnh");
                                 document.getElementById("modalNotedCountBadge").innerText = notedCount + " ảnh có ghi chú";
                                 document.getElementById("modalOrCodePreview").innerText = getOrSearchString();
 
