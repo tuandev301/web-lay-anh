@@ -312,7 +312,7 @@ body.warm-sand-body::before {
 
 .ws-input,
 .glass-input {
-    background: rgba(255, 255, 255, 0.92) !important;
+    background-color: rgba(255, 255, 255, 0.92) !important;
     border: 1px solid var(--ws-divider) !important;
     color: var(--ws-ink) !important;
     border-radius: 12px;
@@ -322,7 +322,7 @@ body.warm-sand-body::before {
 }
 .ws-input:focus,
 .glass-input:focus {
-    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     border-color: var(--ws-bronze) !important;
     box-shadow: 0 0 0 3px rgba(107, 93, 74, 0.14) !important;
     color: var(--ws-ink) !important;
