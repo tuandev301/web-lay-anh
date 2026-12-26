@@ -3,558 +3,16 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Studio Tuấn Hoa - Quản Trị Hệ Thống (visionOS)</title>
-    
-    <!-- Bootstrap 5 & Icons -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <title>Tuấn Photo Studio — Quản Trị Hệ Thống</title>
+    <link rel="icon" href="assets/images/favicon.ico">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    
-    <!-- Google Fonts: Outfit & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --apple-blue: #0ea5e9;
-            --apple-blue-glow: rgba(14, 165, 233, 0.4);
-            --apple-green: #10b981;
-            --apple-yellow: #f59e0b;
-            --apple-red: #ef4444;
-            --apple-purple: #8b5cf6;
-            
-            --glass-bg: rgba(17, 24, 39, 0.65);
-            --glass-card: rgba(30, 41, 59, 0.5);
-            --glass-card-hover: rgba(30, 41, 59, 0.75);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glass-border-light: rgba(255, 255, 255, 0.16);
-            --glass-blur: blur(30px) saturate(180%);
-            
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-        }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #0b0f17;
-            color: var(--text-primary);
-            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* --- AMBIENT MESH BACKGROUND --- */
-        .ambient-bg {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            overflow: hidden;
-            background: #0b0f17;
-        }
-        .ambient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.45;
-            animation: floatOrb 22s infinite alternate ease-in-out;
-            pointer-events: none;
-        }
-        .orb-1 { width: 55vw; height: 55vw; background: #3b82f6; top: -15%; left: -10%; }
-        .orb-2 { width: 45vw; height: 45vw; background: #8b5cf6; bottom: -10%; right: -5%; animation-delay: -6s; }
-        .orb-3 { width: 40vw; height: 40vw; background: #06b6d4; top: 35%; left: 35%; animation-delay: -12s; opacity: 0.3; }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(4%, 8%) scale(1.08); }
-            100% { transform: translate(-4%, -6%) scale(0.94); }
-        }
-
-        /* --- GLASS PANEL & CARDS --- */
-        .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-border-light);
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .glass-card {
-            background: var(--glass-card);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-border-light);
-            border-radius: 20px;
-            padding: 20px;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .glass-card:hover {
-            background: var(--glass-card-hover);
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-        }
-
-        /* --- NAVIGATION TABS --- */
-        .admin-nav {
-            display: flex;
-            gap: 8px;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(20px);
-            padding: 6px;
-            border-radius: 18px;
-            border: 1px solid var(--glass-border);
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .admin-nav::-webkit-scrollbar { display: none; }
-
-        .nav-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-            font-weight: 600;
-            padding: 10px 18px;
-            border-radius: 12px;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .nav-btn:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .nav-btn.active {
-            color: #fff;
-            background: rgba(14, 165, 233, 0.2);
-            border: 1px solid rgba(14, 165, 233, 0.4);
-            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.25);
-        }
-
-        .nav-badge {
-            background: var(--apple-blue);
-            color: #fff;
-            font-size: 0.72rem;
-            padding: 2px 7px;
-            border-radius: 20px;
-            font-weight: 700;
-        }
-
-        /* --- STAT CARDS --- */
-        .stat-widget {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 18px;
-            border-radius: 18px;
-            background: rgba(30, 41, 59, 0.45);
-            border: 1px solid var(--glass-border);
-        }
-        .stat-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-        }
-        .stat-val {
-            font-size: 1.85rem;
-            font-weight: 700;
-            font-family: 'Outfit', sans-serif;
-            line-height: 1.1;
-        }
-        .stat-lbl {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-        }
-
-        /* --- BUTTONS --- */
-        .btn-apple {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-            border: none;
-            color: #fff;
-            font-weight: 600;
-            padding: 10px 20px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
-            text-decoration: none;
-        }
-        .btn-apple:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
-            color: #fff;
-        }
-
-        .btn-glass-sm {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #f1f5f9;
-            font-size: 0.82rem;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .btn-glass-sm:hover {
-            background: rgba(255, 255, 255, 0.16);
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-1px);
-        }
-
-        .btn-copy-or {
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #34d399;
-        }
-        .btn-copy-or:hover {
-            background: rgba(16, 185, 129, 0.3);
-            color: #6ee7b7;
-        }
-
-        /* --- INPUTS --- */
-        .glass-input {
-            background: rgba(15, 23, 42, 0.6) !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-            color: #f8fafc !important;
-            border-radius: 12px;
-            padding: 12px 16px;
-            font-size: 0.95rem;
-            transition: all 0.25s;
-        }
-        .glass-input:focus {
-            border-color: var(--apple-blue) !important;
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25) !important;
-            background: rgba(15, 23, 42, 0.8) !important;
-        }
-        .glass-input::placeholder { color: var(--text-muted); }
-
-        /* --- STATUS BADGES --- */
-        .status-badge {
-            font-size: 0.76rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .status-new {
-            background: rgba(245, 158, 11, 0.18);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            color: #fbbf24;
-        }
-        .status-processing {
-            background: rgba(14, 165, 233, 0.18);
-            border: 1px solid rgba(14, 165, 233, 0.4);
-            color: #38bdf8;
-        }
-        .status-done {
-            background: rgba(16, 185, 129, 0.18);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            color: #34d399;
-        }
-
-        /* --- DYNAMIC ISLAND TOAST --- */
-        .dynamic-island {
-            position: fixed;
-            top: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(25px);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
-            z-index: 100000;
-            opacity: 0;
-            transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-            pointer-events: none;
-        }
-        .dynamic-island.show { 
-            top: 20px; 
-            opacity: 1; 
-        }
-
-        /* --- MODAL POPUPS --- */
-        .custom-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        .custom-overlay.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .modal-box {
-            background: rgba(17, 24, 39, 0.85);
-            backdrop-filter: blur(30px);
-            border: 1px solid var(--glass-border-light);
-            border-radius: 24px;
-            padding: 28px;
-            width: 100%;
-            max-width: 580px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
-            transform: scale(0.95);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .custom-overlay.active .modal-box { transform: scale(1); }
-
-        /* Table & Lists */
-        .table-custom {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 8px;
-        }
-        .table-custom tr {
-            background: rgba(30, 41, 59, 0.4);
-            border-radius: 14px;
-            transition: background 0.2s;
-        }
-        .table-custom tr:hover {
-            background: rgba(30, 41, 59, 0.75);
-        }
-        .table-custom td {
-            padding: 14px 16px;
-            vertical-align: middle;
-            border: none;
-        }
-        .table-custom td:first-child { border-top-left-radius: 14px; border-bottom-left-radius: 14px; }
-        .table-custom td:last-child { border-top-right-radius: 14px; border-bottom-right-radius: 14px; }
-
-        .or-preview-box {
-            font-family: 'Courier New', monospace;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #38bdf8;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            max-width: 280px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        /* --- RESPONSIVE CHUẨN MỌI THIẾT BỊ (MOBILE, TABLET, DESKTOP) --- */
-        html, body {
-            width: 100%;
-            max-width: 100vw;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        .modal-box {
-            max-width: min(580px, calc(100vw - 24px)) !important;
-            word-break: break-word;
-            overflow-wrap: anywhere;
-        }
-
-        .dynamic-island {
-            max-width: min(460px, calc(100vw - 32px));
-        }
-
-        .inline-note-pill {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            color: #fcd34d;
-            border-radius: 8px;
-            padding: 4px 8px;
-            font-size: 0.76rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            max-width: 280px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .inline-note-pill:hover {
-            background: rgba(245, 158, 11, 0.25);
-            color: #fff;
-        }
-
-        /* Nút Xem Ảnh Khách Đã Chọn Trong Kho Album (Rõ nét, tương phản cao, đều chiều cao) */
-        .btn-album-customer-picks {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            height: 40px;
-            padding: 0 12px;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.3) 100%);
-            border: 1px solid rgba(52, 211, 153, 0.5);
-            border-radius: 12px;
-            color: #ffffff !important;
-            text-decoration: none !important;
-            font-size: 0.82rem;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
-        }
-        .btn-album-customer-picks:hover {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.38) 0%, rgba(5, 150, 105, 0.45) 100%);
-            border-color: rgba(52, 211, 153, 0.85);
-            color: #ffffff !important;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
-        }
-        .btn-album-customer-picks .picks-count-pill {
-            background: #10b981;
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 20px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-        }
-        .btn-album-customer-picks .picks-arrow {
-            transition: transform 0.2s;
-        }
-        .btn-album-customer-picks:hover .picks-arrow {
-            transform: translateX(4px);
-        }
-
-        .album-no-picks-box {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            width: 100%;
-            height: 40px;
-            margin-bottom: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: var(--text-muted);
-            font-size: 0.78rem;
-        }
-
-        .order-mobile-card {
-            background: rgba(30, 41, 59, 0.55);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-border-light);
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-            transition: all 0.2s ease;
-        }
-        .order-mobile-card:hover {
-            background: rgba(30, 41, 59, 0.75);
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding-left: 12px !important;
-                padding-right: 12px !important;
-            }
-            .admin-nav {
-                padding: 4px;
-                gap: 4px;
-                border-radius: 14px;
-                -webkit-overflow-scrolling: touch;
-            }
-            .nav-btn {
-                padding: 7px 11px;
-                font-size: 0.8rem;
-            }
-            .stat-widget {
-                padding: 12px;
-                gap: 10px;
-                border-radius: 14px;
-            }
-            .stat-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 18px;
-                border-radius: 10px;
-            }
-            .stat-val {
-                font-size: 1.35rem;
-            }
-            .stat-lbl {
-                font-size: 0.68rem;
-            }
-            .orders-table-wrapper {
-                display: none !important;
-            }
-            .orders-cards-wrapper {
-                display: block !important;
-            }
-            .modal-box {
-                padding: 18px;
-                border-radius: 18px;
-            }
-        }
-
-        @media (min-width: 769px) {
-            .orders-table-wrapper {
-                display: block !important;
-            }
-            .orders-cards-wrapper {
-                display: none !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/warm-sand.css?v=2">
 </head>
-<body>
+
+<body class="warm-sand-body">
 
     <!-- Ambient Mesh Background -->
     <div class="ambient-bg">
@@ -579,7 +37,7 @@
                     <i class="bi bi-shield-lock-fill" style="font-size: 38px; color: var(--apple-blue);"></i>
                 </div>
             </div>
-            <h4 class="fw-bold mb-1">Studio Tuấn Hoa</h4>
+            <div class="brand-wordmark fs-4 mb-1">TUẤN PHOTO</div><div class="brand-sub mb-2">THE HOUSE OF PORTRAITS</div>
             <p class="text-secondary small mb-4">Nhập mã PIN để truy cập trang quản trị</p>
 
             <div class="mb-3 position-relative">
@@ -611,7 +69,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                 <div>
                     <div class="d-flex align-items-center gap-2">
-                        <h2 class="fw-bold mb-0" style="font-family: 'Outfit', sans-serif;">Studio Tuấn Hoa</h2>
+                        <h2 class="brand-wordmark mb-0 fs-3">TUẤN PHOTO</h2><div class="brand-sub">THE HOUSE OF PORTRAITS · STUDIO PORTAL</div>
                         <span class="badge rounded-pill bg-primary bg-opacity-25 text-info border border-info border-opacity-30 px-3 py-1">Admin Panel</span>
                     </div>
                     <p class="text-secondary small mb-0 mt-1">
@@ -1509,7 +967,7 @@
                                 <button class="btn p-0 border-0 dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                     ${statusBadge}
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-dark">
+                                <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="#" onclick="updateStatus(${order.rowIndex || 0}, 'Mới nhận')">🟡 Mới nhận</a></li>
                                     <li><a class="dropdown-item" href="#" onclick="updateStatus(${order.rowIndex || 0}, 'Đang sửa')">🔵 Đang sửa</a></li>
                                     <li><a class="dropdown-item" href="#" onclick="updateStatus(${order.rowIndex || 0}, 'Hoàn thành')">🟢 Hoàn thành</a></li>
@@ -1521,7 +979,7 @@
                                 <button class="btn-glass-sm" onclick="openOrderDetailModal(${index})" title="Xem chi tiết đơn & ghi chú">
                                     <i class="bi bi-eye"></i> Xem ghi chú
                                 </button>
-                                <a href="/tcController?txtLink=${encodeURIComponent(order.folderId)}&picks=${encodeURIComponent(getPhotoNamesFromOr(order.orString))}&orderId=${encodeURIComponent(order.orderId || '')}&action=view" target="_blank" class="btn-glass-sm" title="Mở album xem ảnh đã chọn">
+                                <a href="/?id=${encodeURIComponent(order.folderId)}&picks=${encodeURIComponent(getPhotoNamesFromOr(order.orString))}&orderId=${encodeURIComponent(order.orderId || '')}" target="_blank" class="btn-glass-sm" title="Mở album xem ảnh đã chọn">
                                     <i class="bi bi-box-arrow-up-right"></i>
                                 </a>
                                 <button class="btn-glass-sm text-warning" onclick="openEditOrderModal(${index})" title="Sửa thông tin đơn">
@@ -1551,7 +1009,7 @@
                                 <button class="btn p-0 border-0 dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                     ${statusBadge}
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                                <ul class="dropdown-menu dropdown-menu-end">
                                     <li><a class="dropdown-item" href="#" onclick="updateStatus(${order.rowIndex || 0}, 'Mới nhận')">🟡 Mới nhận</a></li>
                                     <li><a class="dropdown-item" href="#" onclick="updateStatus(${order.rowIndex || 0}, 'Đang sửa')">🔵 Đang sửa</a></li>
                                     <li><a class="dropdown-item" href="#" onclick="updateStatus(${order.rowIndex || 0}, 'Hoàn thành')">🟢 Hoàn thành</a></li>
@@ -1583,11 +1041,11 @@
                         ` : ''}
 
                         <!-- Explorer OR Code Box -->
-                        <div class="p-2 rounded bg-black bg-opacity-40 border border-secondary border-opacity-20 d-flex justify-content-between align-items-center mb-3">
-                            <div class="text-truncate text-info small font-monospace me-2" style="max-width: calc(100% - 85px);" title="${escapeAttr(orCodeDisplay)}">
+                        <div class="p-2 rounded border d-flex justify-content-between align-items-center mb-3" style="background: var(--ws-sand-200); border-color: var(--ws-divider) !important;">
+                            <div class="text-truncate small font-monospace me-2" style="max-width: calc(100% - 85px); color: var(--ws-bronze-dark);" title="${escapeAttr(orCodeDisplay)}">
                                 ${escapeHtml(orCodeDisplay)}
                             </div>
-                            <button class="btn btn-sm btn-outline-info py-1 px-2 text-nowrap flex-shrink-0" onclick="copyOrCode('${escapeAttr(order.orString)}')">
+                            <button class="btn-glass-sm py-1 px-2 text-nowrap flex-shrink-0" onclick="copyOrCode('${escapeAttr(order.orString)}')">
                                 <i class="bi bi-clipboard me-1"></i> Copy
                             </button>
                         </div>
@@ -1596,11 +1054,11 @@
                         <div class="row g-2">
                             <div class="col-6">
                                 <button class="btn-glass-sm w-100 justify-content-center py-2" onclick="openOrderDetailModal(${index})">
-                                    <i class="bi bi-eye text-info"></i> Xem ghi chú
+                                    <i class="bi bi-eye"></i> Xem ghi chú
                                 </button>
                             </div>
                             <div class="col-6">
-                                <a href="/tcController?txtLink=${encodeURIComponent(order.folderId)}&picks=${encodeURIComponent(getPhotoNamesFromOr(order.orString))}&orderId=${encodeURIComponent(order.orderId || '')}&action=view" target="_blank" class="btn-glass-sm w-100 justify-content-center py-2 text-decoration-none">
+                                <a href="/?id=${encodeURIComponent(order.folderId)}&picks=${encodeURIComponent(getPhotoNamesFromOr(order.orString))}&orderId=${encodeURIComponent(order.orderId || '')}" target="_blank" class="btn-glass-sm w-100 justify-content-center py-2 text-decoration-none">
                                     <i class="bi bi-box-arrow-up-right text-success"></i> Xem ảnh chọn
                                 </a>
                             </div>
@@ -1698,23 +1156,23 @@
 
             const noteKeys = Object.keys(notesMap);
             if (noteKeys.length === 0) {
-                notesList.innerHTML = `<div class="p-3 text-center text-secondary small rounded" style="background: rgba(0,0,0,0.2);">Khách không để lại ghi chú riêng cho từng tấm ảnh nào.</div>`;
+                notesList.innerHTML = `<div class="p-3 text-center text-secondary small rounded" style="background: var(--ws-sand-100); border: 1px dashed var(--ws-divider);">Khách không để lại ghi chú riêng cho từng tấm ảnh nào.</div>`;
             } else {
                 noteKeys.forEach(key => {
                     const item = document.createElement("div");
                     item.className = "p-2 px-3 rounded d-flex justify-content-between align-items-center";
-                    item.style.background = "rgba(15, 23, 42, 0.7)";
-                    item.style.border = "1px solid rgba(255,255,255,0.06)";
+                    item.style.background = "#FFFFFF";
+                    item.style.border = "1px solid var(--ws-divider)";
                     item.innerHTML = `
-                        <div class="fw-semibold text-white small" style="font-family: monospace;">📸 ${key}</div>
-                        <div class="text-warning small fst-italic text-end">${notesMap[key]}</div>
+                        <div class="fw-semibold small" style="font-family: monospace; color: var(--ws-ink);">📸 ${key}</div>
+                        <div class="small fst-italic text-end" style="color: var(--ws-bronze-dark);">${notesMap[key]}</div>
                     `;
                     notesList.appendChild(item);
                 });
             }
 
             const openWebBtn = document.getElementById("btnDetailOpenWeb");
-            openWebBtn.href = "/tcController?txtLink=" + encodeURIComponent(order.folderId) + "&picks=" + encodeURIComponent(getPhotoNamesFromOr(order.orString)) + "&orderId=" + encodeURIComponent(order.orderId || '') + "&action=view";
+            openWebBtn.href = "/?id=" + encodeURIComponent(order.folderId) + "&picks=" + encodeURIComponent(getPhotoNamesFromOr(order.orString)) + "&orderId=" + encodeURIComponent(order.orderId || '');
 
             document.getElementById("orderDetailModal").classList.add("active");
         }
@@ -2321,7 +1779,7 @@
                     const albumName = String(album.name !== undefined && album.name !== null ? album.name : "Album mới");
                     const cleanUrl = host + "/?id=" + encodeURIComponent(albumId);
 
-                    const thumbSrc = album.thumb || "https://placehold.co/400x300/1e293b/38bdf8?text=Tuấn+Hoa+Photo";
+                    const thumbSrc = album.thumb || "assets/images/hero-1.webp";
                     const albumIndex = allAlbums.indexOf(album);
 
                     // Tìm kiếm khách đã chốt đơn cho album này
@@ -2354,8 +1812,8 @@
 
                     col.innerHTML = `
                         <div class="glass-card h-100 d-flex flex-column">
-                            <div class="rounded-3 overflow-hidden mb-3 position-relative" style="height: 180px; background: rgba(0,0,0,0.3);">
-                                <img src="${thumbSrc}" class="w-100 h-100 object-fit-cover" onerror="this.src='https://placehold.co/400x300/1e293b/38bdf8?text=Tuấn+Hoa+Photo'">
+                            <div class="rounded-3 overflow-hidden mb-3 position-relative" style="height: 180px; background: var(--ws-sand-200);">
+                                <img src="${thumbSrc}" class="w-100 h-100 object-fit-cover" onerror="this.src='assets/images/hero-1.webp'">
                                 <span class="badge position-absolute top-0 end-0 m-2 bg-black bg-opacity-60 text-white border border-white border-opacity-20">
                                     ${album.qty || 0} ảnh
                                 </span>
@@ -2366,7 +1824,7 @@
                             ${album.note ? `<div class="text-secondary small mb-2 text-truncate fst-italic" title="${escapeAttr(String(album.note))}">📝 ${escapeHtml(String(album.note))}</div>` : '<div class="mb-2"></div>'}
 
                             ${totalClientPicks > 0 ? `
-                                <a href="/tcController?txtLink=${encodeURIComponent(albumId)}&picks=${encodeURIComponent(combinedPicks)}${matchingOrderId ? '&orderId=' + encodeURIComponent(matchingOrderId) : ''}&action=view" target="_blank" class="btn-album-customer-picks" title="Xem ${totalClientPicks} ảnh khách đã chốt cho album này">
+                                <a href="/?id=${encodeURIComponent(albumId)}&picks=${encodeURIComponent(combinedPicks)}${matchingOrderId ? '&orderId=' + encodeURIComponent(matchingOrderId) : ''}" target="_blank" class="btn-album-customer-picks" title="Xem ${totalClientPicks} ảnh khách đã chốt cho album này">
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="picks-count-pill"><i class="bi bi-check-lg"></i> ${totalClientPicks}</span>
                                         <span class="text-white fw-bold">Khách đã chốt</span>

@@ -18,8 +18,8 @@ if %errorlevel% neq 0 (
     )
 )
 
-echo Dang bien dich tcController.java (tuong thich Java 17+)...
-"%JAVAC_CMD%" --release 17 -encoding UTF-8 -cp "WEB-INF\lib\servlet-api.jar" -d "WEB-INF\classes" "src\Controller\tcController.java"
+echo Dang bien dich tcController.java va CleanRouteFilter.java (Java 17+)...
+"%JAVAC_CMD%" --release 17 -encoding UTF-8 -cp "WEB-INF\lib\servlet-api.jar" -d "WEB-INF\classes" "src\Controller\tcController.java" "src\Filter\CleanRouteFilter.java"
 
 if %errorlevel% equ 0 (
     echo.

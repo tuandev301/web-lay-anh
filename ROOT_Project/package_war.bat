@@ -17,7 +17,7 @@ if not defined JAR_CMD if exist "C:\Program Files\Java\jdk-23\bin\jar.exe" set "
 if not defined JAR_CMD set "JAR_CMD=jar"
 
 echo [BUOC 2/2] Dang dong goi ROOT.war voi co so du lieu moi nhat...
-"%JAR_CMD%" -cvf ROOT.war index.jsp tc.jsp admin.jsp admin.html tuan.jpg WEB-INF META-INF
+"%JAR_CMD%" -cvf ROOT.war index.jsp tc.jsp admin.jsp admin.html tuan.jpg assets WEB-INF META-INF
 
 if %errorlevel% equ 0 (
     copy /y ROOT.war "..\ROOT.war" >nul

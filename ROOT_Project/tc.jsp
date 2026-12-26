@@ -29,1456 +29,366 @@
                             content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
                         <meta name="referrer" content="no-referrer">
 
-                        <title>Get Ảnh Google Drive - Tuan Hoa</title>
-                        <link rel="icon" type="image/jpeg" href="tuan.jpg">
-
-                        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-                            rel="stylesheet">
-                        <link rel="stylesheet"
-                            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-                        <link
-                            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-                            rel="stylesheet">
-
-                        <style>
-                            :root {
-                                --glass-bg: rgba(255, 255, 255, 0.07);
-                                --glass-border: 1px solid rgba(255, 255, 255, 0.15);
-                                --glass-shadow: 0 12px 35px 0 rgba(0, 0, 0, 0.45);
-                                --text-main: #f1f5f9;
-                                --brand-color: #0ea5e9;
-                                --brand-hover: #38bdf8;
-                                --accent-green: #10b981;
-                            }
-
-                            * {
-                                box-sizing: border-box;
-                            }
-
-                            body {
-                                background: radial-gradient(circle at 15% 15%, rgb(17, 24, 39) 0%, rgb(10, 15, 29) 100%);
-                                color: var(--text-main);
-                                font-family: 'Poppins', sans-serif;
-                                min-height: 100vh;
-                                padding-bottom: 140px;
-                                margin: 0;
-                                overflow-x: hidden;
-                                -webkit-font-smoothing: antialiased;
-                            }
-
-                            /* Navbar */
-                            .navbar-glass {
-                                background: rgba(15, 23, 42, 0.88) !important;
-                                backdrop-filter: blur(16px);
-                                -webkit-backdrop-filter: blur(16px);
-                                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                                padding: 12px 0;
-                                transition: all 0.3s ease;
-                            }
-
-                            .nav-logo {
-                                width: 38px;
-                                height: 38px;
-                                object-fit: cover;
-                                border-radius: 50%;
-                                border: 2px solid rgba(14, 165, 233, 0.6);
-                                box-shadow: 0 0 12px rgba(14, 165, 233, 0.4);
-                            }
-
-                            /* Glass Panels */
-                            .glass-panel {
-                                background: var(--glass-bg);
-                                backdrop-filter: blur(20px);
-                                -webkit-backdrop-filter: blur(20px);
-                                border: var(--glass-border);
-                                border-radius: 18px;
-                                box-shadow: var(--glass-shadow);
-                                padding: 24px;
-                                transition: all 0.3s ease;
-                            }
-
-                            .glass-input {
-                                background: rgba(15, 23, 42, 0.6) !important;
-                                border: 1px solid rgba(255, 255, 255, 0.14) !important;
-                                color: white !important;
-                                border-radius: 12px;
-                                padding: 12px 16px;
-                                transition: all 0.25s ease;
-                            }
-
-                            .glass-input:focus {
-                                background: rgba(15, 23, 42, 0.85) !important;
-                                border-color: var(--brand-color) !important;
-                                box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
-                            }
-
-                            .glass-input::placeholder {
-                                color: rgba(255, 255, 255, 0.4);
-                            }
-
-                            /* Modern Buttons */
-                            .btn-neo {
-                                border: none;
-                                border-radius: 12px;
-                                padding: 11px 22px;
-                                font-weight: 600;
-                                transition: all 0.25s ease;
-                                letter-spacing: 0.3px;
-                                display: inline-flex;
-                                align-items: center;
-                                justify-content: center;
-                            }
-
-                            .btn-primary-glow {
-                                background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-                                color: white;
-                                box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
-                            }
-
-                            .btn-primary-glow:hover {
-                                background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%);
-                                box-shadow: 0 6px 20px rgba(14, 165, 233, 0.55);
-                                transform: translateY(-1px);
-                                color: white;
-                            }
-
-                            .btn-success-glow {
-                                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-                                color: white;
-                                box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
-                            }
-
-                            .btn-success-glow:hover {
-                                background: linear-gradient(135deg, #34d399 0%, #047857 100%);
-                                box-shadow: 0 6px 20px rgba(16, 185, 129, 0.55);
-                                transform: translateY(-1px);
-                                color: white;
-                            }
-
-                            /* Photo Cards */
-                            .photo-card {
-                                background: #1e293b;
-                                border: 2px solid transparent;
-                                border-radius: 14px;
-                                overflow: hidden;
-                                position: relative;
-                                cursor: pointer;
-                                aspect-ratio: 3/4;
-                                transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-                                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-                                will-change: transform;
-                            }
-
-                            .photo-card:hover {
-                                transform: translateY(-4px) scale(1.01);
-                                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-                            }
-
-                            .photo-card.selected {
-                                border-color: var(--brand-color);
-                                box-shadow: 0 0 18px rgba(14, 165, 233, 0.6);
-                            }
-
-                            /* Checkbox & Quick Download Buttons on Card */
-                            .btn-select-item {
-                                position: absolute;
-                                top: 10px;
-                                right: 10px;
-                                width: 32px;
-                                height: 32px;
-                                border-radius: 50%;
-                                background: rgba(0, 0, 0, 0.55);
-                                border: 2px solid rgba(255, 255, 255, 0.7);
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                z-index: 20;
-                                transition: all 0.2s ease;
-                                color: transparent;
-                                cursor: pointer;
-                                backdrop-filter: blur(4px);
-                            }
-
-                            .btn-select-item:hover {
-                                transform: scale(1.1);
-                                border-color: #fff;
-                            }
-
-                            .photo-card.selected .btn-select-item {
-                                background: var(--brand-color);
-                                border-color: var(--brand-color);
-                                color: white;
-                                box-shadow: 0 0 10px rgba(14, 165, 233, 0.8);
-                            }
-
-                            .btn-quick-dl {
-                                position: absolute;
-                                top: 10px;
-                                left: 10px;
-                                width: 32px;
-                                height: 32px;
-                                border-radius: 50%;
-                                background: rgba(0, 0, 0, 0.55);
-                                border: 1px solid rgba(255, 255, 255, 0.3);
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                z-index: 20;
-                                transition: all 0.2s ease;
-                                color: white;
-                                cursor: pointer;
-                                opacity: 0;
-                                backdrop-filter: blur(4px);
-                            }
-
-                            .photo-card:hover .btn-quick-dl {
-                                opacity: 1;
-                            }
-
-                            .btn-quick-dl:hover {
-                                background: var(--brand-color);
-                                transform: scale(1.1);
-                                color: white;
-                            }
-
-                            /* Skeleton & Image Loading */
-                            @keyframes shimmer {
-                                0% {
-                                    background-position: -800px 0;
-                                }
-
-                                100% {
-                                    background-position: 800px 0;
-                                }
-                            }
-
-                            .skeleton-loader {
-                                position: absolute;
-                                top: 0;
-                                left: 0;
-                                width: 100%;
-                                height: 100%;
-                                background: linear-gradient(to right, #1e293b 8%, #334155 24%, #1e293b 40%);
-                                background-size: 800px 100%;
-                                animation: shimmer 1.8s infinite linear;
-                                z-index: 5;
-                            }
-
-                            .gallery-img {
-                                width: 100%;
-                                height: 100%;
-                                object-fit: cover;
-                                opacity: 0;
-                                transition: opacity 0.35s ease-in-out;
-                                position: absolute;
-                                top: 0;
-                                left: 0;
-                                z-index: 6;
-                            }
-
-                            .gallery-img.loaded {
-                                opacity: 1;
-                            }
-
-                            .file-name {
-                                position: absolute;
-                                bottom: 0;
-                                left: 0;
-                                right: 0;
-                                background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
-                                backdrop-filter: blur(3px);
-                                padding: 10px 8px 6px;
-                                font-size: 0.76rem;
-                                text-align: center;
-                                color: #e2e8f0;
-                                z-index: 20;
-                                pointer-events: none;
-                                white-space: nowrap;
-                                overflow: hidden;
-                                text-overflow: ellipsis;
-                            }
-
-                            /* Floating Download Bar */
-                            .floating-bar {
-                                position: fixed;
-                                bottom: 25px;
-                                left: 50%;
-                                transform: translateX(-50%) translateY(160px);
-                                background: rgba(15, 23, 42, 0.94);
-                                backdrop-filter: blur(24px);
-                                -webkit-backdrop-filter: blur(24px);
-                                border: 1px solid rgba(255, 255, 255, 0.22);
-                                padding: 10px 24px;
-                                border-radius: 60px;
-                                display: flex;
-                                align-items: center;
-                                gap: 18px;
-                                box-shadow: 0 14px 45px rgba(0, 0, 0, 0.65);
-                                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-                                z-index: 1000;
-                            }
-
-                            .floating-bar.active {
-                                transform: translateX(-50%) translateY(0);
-                            }
-
-                            /* ==================================================== */
-                            /* GOOGLE DRIVE STYLE IMAGE VIEWER / MODAL */
-                            /* ==================================================== */
-                            .image-modal {
-                                display: none;
-                                position: fixed;
-                                z-index: 9999;
-                                left: 0;
-                                top: 0;
-                                width: 100%;
-                                height: 100%;
-                                background-color: rgba(5, 8, 16, 0.97);
-                                backdrop-filter: blur(18px);
-                                -webkit-backdrop-filter: blur(18px);
-                                opacity: 0;
-                                transition: opacity 0.25s ease-out;
-                                user-select: none;
-                                -webkit-user-select: none;
-                                overflow: hidden;
-                            }
-
-                            .image-modal.show {
-                                display: flex;
-                                flex-direction: column;
-                                opacity: 1;
-                            }
-
-                            /* Top Bar of Viewer (Tối giản phong cách Apple Photos) */
-                            .modal-top-bar {
-                                position: absolute;
-                                top: 0;
-                                left: 0;
-                                right: 0;
-                                height: 56px;
-                                padding: 0 20px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: space-between;
-                                background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.25) 75%, transparent 100%);
-                                backdrop-filter: blur(8px);
-                                -webkit-backdrop-filter: blur(8px);
-                                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-                                z-index: 10005;
-                                transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-                            }
-
-                            .modal-title-info {
-                                display: flex;
-                                align-items: center;
-                                gap: 10px;
-                                overflow: hidden;
-                            }
-
-                            .modal-img-counter {
-                                background: rgba(14, 165, 233, 0.2);
-                                color: #38bdf8;
-                                border: 1px solid rgba(14, 165, 233, 0.4);
-                                padding: 3px 10px;
-                                border-radius: 20px;
-                                font-size: 0.8rem;
-                                font-weight: 600;
-                                white-space: nowrap;
-                            }
-
-                            .modal-img-name {
-                                font-size: 0.95rem;
-                                font-weight: 500;
-                                color: #fff;
-                                max-width: 340px;
-                                overflow: hidden;
-                                text-overflow: ellipsis;
-                                white-space: nowrap;
-                            }
-
-                            .modal-top-actions {
-                                display: flex;
-                                align-items: center;
-                            }
-
-                            .btn-tool {
-                                background: rgba(255, 255, 255, 0.1);
-                                border: 1px solid rgba(255, 255, 255, 0.15);
-                                color: #fff;
-                                width: 38px;
-                                height: 38px;
-                                border-radius: 50%;
-                                display: inline-flex;
-                                align-items: center;
-                                justify-content: center;
-                                font-size: 1.05rem;
-                                cursor: pointer;
-                                transition: all 0.2s ease;
-                            }
-
-                            .btn-tool:hover {
-                                background: rgba(255, 255, 255, 0.25);
-                                color: #38bdf8;
-                                transform: scale(1.05);
-                            }
-
-                            /* Center Canvas / Touch Container (Toàn màn hình) */
-                            .modal-stage {
-                                width: 100%;
-                                height: 100%;
-                                position: relative;
-                                overflow: hidden;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                touch-action: none;
-                                cursor: default;
-                            }
-
-                            .modal-content-img {
-                                max-width: 96%;
-                                max-height: 94%;
-                                object-fit: contain;
-                                border-radius: 6px;
-                                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
-                                transform-origin: center center;
-                                will-change: transform;
-                                transition: transform 0.05s ease-out;
-                                pointer-events: auto;
-                            }
-
-                            /* Navigation Arrows */
-                            .modal-nav-btn {
-                                position: absolute;
-                                top: 50%;
-                                transform: translateY(-50%);
-                                width: 52px;
-                                height: 52px;
-                                border-radius: 50%;
-                                background: rgba(15, 23, 42, 0.65);
-                                border: 1px solid rgba(255, 255, 255, 0.15);
-                                backdrop-filter: blur(8px);
-                                color: white;
-                                font-size: 1.6rem;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                cursor: pointer;
-                                z-index: 10002;
-                                transition: all 0.2s ease;
-                            }
-
-                            .modal-nav-btn:hover {
-                                background: var(--brand-color);
-                                color: white;
-                                transform: translateY(-50%) scale(1.1);
-                            }
-
-                            .nav-prev {
-                                left: 20px;
-                            }
-
-                            .nav-next {
-                                right: 20px;
-                            }
-
-                            /* Bottom Floating Bar in Modal (Chứa ô ghi chú và nút Chọn / Tải) */
-                            .modal-bottom-bar {
-                                position: absolute;
-                                bottom: 20px;
-                                left: 50%;
-                                transform: translateX(-50%);
-                                display: flex;
-                                flex-direction: column;
-                                align-items: center;
-                                justify-content: center;
-                                gap: 8px;
-                                background: rgba(15, 23, 42, 0.88);
-                                backdrop-filter: blur(20px);
-                                -webkit-backdrop-filter: blur(20px);
-                                border: 1px solid rgba(255, 255, 255, 0.16);
-                                border-radius: 20px;
-                                padding: 10px 14px;
-                                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
-                                z-index: 10005;
-                                width: min(92vw, 440px);
-                                transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-                            }
-
-                            .modal-note-box {
-                                width: 100%;
-                                display: flex;
-                                align-items: center;
-                                background: rgba(255, 255, 255, 0.08);
-                                border: 1px solid rgba(255, 255, 255, 0.14);
-                                border-radius: 12px;
-                                padding: 5px 12px;
-                                transition: all 0.2s ease;
-                            }
-
-                            .modal-note-box:focus-within {
-                                background: rgba(255, 255, 255, 0.14);
-                                border-color: #38bdf8;
-                                box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-                            }
-
-                            .modal-note-input {
-                                flex-grow: 1;
-                                background: transparent;
-                                border: none;
-                                outline: none;
-                                color: #fff;
-                                font-size: 0.86rem;
-                                padding: 4px 0;
-                            }
-
-                            .modal-note-input::placeholder {
-                                color: rgba(255, 255, 255, 0.45);
-                                font-size: 0.82rem;
-                            }
-
-                            .btn-clear-note {
-                                background: transparent;
-                                border: none;
-                                color: rgba(255, 255, 255, 0.45);
-                                cursor: pointer;
-                                padding: 0 4px;
-                                font-size: 0.95rem;
-                                transition: color 0.2s;
-                            }
-
-                            .btn-clear-note:hover {
-                                color: #f87171;
-                            }
-
-                            .modal-bottom-bar .btn-neo {
-                                padding: 6px 16px;
-                                font-size: 0.85rem;
-                                border-radius: 30px;
-                                letter-spacing: 0.2px;
-                            }
-
-                            /* Badge hiển thị trên card ảnh có ghi chú */
-                            .badge-card-note {
-                                position: absolute;
-                                bottom: 34px;
-                                left: 10px;
-                                background: rgba(14, 165, 233, 0.92);
-                                color: white;
-                                font-size: 0.72rem;
-                                font-weight: 500;
-                                padding: 2px 7px;
-                                border-radius: 10px;
-                                backdrop-filter: blur(4px);
-                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-                                z-index: 5;
-                                pointer-events: none;
-                                display: inline-flex;
-                                align-items: center;
-                                gap: 4px;
-                            }
-
-                            /* Custom Order Modal Backdrop */
-                            .custom-modal-backdrop {
-                                display: none;
-                                position: fixed;
-                                top: 0;
-                                left: 0;
-                                width: 100vw;
-                                height: 100vh;
-                                background: rgba(0, 0, 0, 0.82);
-                                backdrop-filter: blur(12px);
-                                -webkit-backdrop-filter: blur(12px);
-                                z-index: 10010;
-                                align-items: center;
-                                justify-content: center;
-                                padding: 16px;
-                                opacity: 0;
-                                transition: opacity 0.25s ease;
-                            }
-
-                            .custom-modal-backdrop.show {
-                                display: flex;
-                                opacity: 1;
-                            }
-
-                            .custom-modal-box {
-                                background: rgba(15, 23, 42, 0.96) !important;
-                                border: 1px solid rgba(255, 255, 255, 0.18) !important;
-                                border-radius: 24px !important;
-                                width: 100%;
-                                max-width: 500px;
-                                max-height: 90vh;
-                                overflow-y: auto;
-                                padding: 24px !important;
-                                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
-                                transform: scale(0.92);
-                                transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-                            }
-
-                            .custom-modal-backdrop.show .custom-modal-box {
-                                transform: scale(1);
-                            }
-
-                            /* Chế độ Chìm đắm (Immersive Mode: Chạm để ẩn toàn bộ thanh công cụ) */
-                            .image-modal.ui-hidden .modal-top-bar {
-                                opacity: 0;
-                                transform: translateY(-100%);
-                                pointer-events: none;
-                            }
-
-                            .image-modal.ui-hidden .modal-bottom-bar {
-                                opacity: 0;
-                                transform: translateX(-50%) translateY(40px);
-                                pointer-events: none;
-                            }
-
-                            .image-modal.ui-hidden .modal-nav-btn {
-                                opacity: 0;
-                                pointer-events: none;
-                            }
-
-                            /* ==================================================== */
-                            /* SIÊU TỐI ƯU GIAO DIỆN DI ĐỘNG (MOBILE COMPACT & CLEAN) */
-                            /* ==================================================== */
-                            @media (max-width: 768px) {
-                                /* 1. Header Navigation siêu mỏng gọn */
-                                .navbar-glass {
-                                    padding: 6px 12px !important;
-                                }
-                                .nav-logo {
-                                    width: 32px !important;
-                                    height: 32px !important;
-                                    margin-right: 8px !important;
-                                }
-                                .navbar-brand .lh-1 {
-                                    font-size: 0.95rem !important;
-                                }
-                                .container[style*="margin-top"] {
-                                    margin-top: 62px !important;
-                                    padding-left: 8px !important;
-                                    padding-right: 8px !important;
-                                }
-
-                                /* 2. Khung Tìm Kiếm / Lọc siêu gọn gàng */
-                                .search-panel-box {
-                                    padding: 8px 10px !important;
-                                    margin-bottom: 8px !important;
-                                    border-radius: 14px !important;
-                                }
-                                .search-panel-box .glass-input {
-                                    padding: 7px 12px !important;
-                                    font-size: 0.85rem !important;
-                                }
-                                .search-panel-box .btn-neo {
-                                    padding: 7px 14px !important;
-                                    font-size: 0.85rem !important;
-                                }
-
-                                /* 3. Thanh Thao Tác Dạng Cuộn Ngang (Action Chips Strip) */
-                                .action-stat-bar {
-                                    padding: 6px 8px !important;
-                                    margin-bottom: 8px !important;
-                                    border-radius: 12px !important;
-                                    display: flex !important;
-                                    flex-wrap: nowrap !important;
-                                    overflow-x: auto !important;
-                                    -webkit-overflow-scrolling: touch;
-                                    scrollbar-width: none !important;
-                                    gap: 6px !important;
-                                }
-                                .action-stat-bar::-webkit-scrollbar {
-                                    display: none !important;
-                                }
-                                .action-stat-bar .btn, .action-stat-bar .badge {
-                                    flex-shrink: 0 !important;
-                                    font-size: 0.76rem !important;
-                                    padding: 5px 10px !important;
-                                    white-space: nowrap !important;
-                                }
-
-                                /* 4. Banner Thông Báo Ảnh Đã Chọn */
-                                #picksBanner {
-                                    padding: 8px 10px !important;
-                                    margin-bottom: 8px !important;
-                                    border-radius: 12px !important;
-                                }
-                                #picksBanner .fs-6 {
-                                    font-size: 0.82rem !important;
-                                }
-                                #picksBanner .picks-banner-desc {
-                                    display: none !important;
-                                }
-                                #picksBanner .rounded-circle {
-                                    width: 30px !important;
-                                    height: 30px !important;
-                                    font-size: 14px !important;
-                                }
-                                #picksBanner .btn {
-                                    padding: 4px 10px !important;
-                                    font-size: 0.75rem !important;
-                                }
-
-                                /* 5. Lưới Ảnh Tinh Gọn (Instagram / Apple Photos Grid) */
-                                #galleryContainer {
-                                    --bs-gutter-x: 6px !important;
-                                    --bs-gutter-y: 6px !important;
-                                }
-                                .photo-card {
-                                    border-radius: 10px !important;
-                                }
-                                .photo-card:hover {
-                                    transform: none !important;
-                                }
-                                .btn-select-item {
-                                    width: 30px !important;
-                                    height: 30px !important;
-                                    top: 6px !important;
-                                    right: 6px !important;
-                                    font-size: 0.95rem !important;
-                                }
-                                .btn-quick-dl {
-                                    width: 26px !important;
-                                    height: 26px !important;
-                                    top: 6px !important;
-                                    left: 6px !important;
-                                    font-size: 0.8rem !important;
-                                    opacity: 0.85 !important;
-                                    background: rgba(0, 0, 0, 0.65) !important;
-                                }
-                                .badge-card-note {
-                                    bottom: 24px !important;
-                                    left: 6px !important;
-                                    font-size: 0.62rem !important;
-                                    padding: 1px 5px !important;
-                                    border-radius: 6px !important;
-                                }
-                                .file-name {
-                                    padding: 4px 6px 3px !important;
-                                    font-size: 0.68rem !important;
-                                }
-
-                                /* 6. Thanh Dock Dưới Đáy Màn Hình (Apple Glass Bottom Dock) */
-                                .floating-bar {
-                                    width: calc(100% - 16px) !important;
-                                    max-width: min(520px, calc(100vw - 16px)) !important;
-                                    box-sizing: border-box !important;
-                                    bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
-                                    padding: 6px 12px !important;
-                                    border-radius: 24px !important;
-                                    gap: 6px !important;
-                                    justify-content: space-between !important;
-                                    flex-wrap: nowrap !important;
-                                    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.75) !important;
-                                }
-                                .floating-bar .selected-info {
-                                    font-size: 0.82rem !important;
-                                    white-space: nowrap !important;
-                                    display: flex !important;
-                                    align-items: center !important;
-                                    gap: 3px !important;
-                                }
-                                .floating-bar .btn-group-actions {
-                                    display: flex !important;
-                                    align-items: center !important;
-                                    gap: 6px !important;
-                                    flex-shrink: 0 !important;
-                                    border-left: none !important;
-                                    padding-left: 0 !important;
-                                    margin-left: 0 !important;
-                                }
-                                .floating-bar .btn-chot-order {
-                                    padding: 7px 14px !important;
-                                    font-size: 0.82rem !important;
-                                    font-weight: 700 !important;
-                                    border-radius: 20px !important;
-                                }
-                                .floating-bar .btn-icon-mobile {
-                                    width: 34px !important;
-                                    height: 34px !important;
-                                    padding: 0 !important;
-                                    display: inline-flex !important;
-                                    align-items: center !important;
-                                    justify-content: center !important;
-                                    border-radius: 50% !important;
-                                    font-size: 0.9rem !important;
-                                }
-                                .floating-bar .btn-icon-mobile span {
-                                    display: none !important;
-                                }
-
-                                /* 7. Modal Xem Ảnh Căng Nét */
-                                .modal-top-bar {
-                                    height: 48px !important;
-                                    padding: 0 12px !important;
-                                }
-                                .modal-img-counter {
-                                    padding: 2px 7px !important;
-                                    font-size: 0.72rem !important;
-                                }
-                                .modal-img-name {
-                                    max-width: 140px !important;
-                                    font-size: 0.78rem !important;
-                                }
-                                .modal-nav-btn {
-                                    width: 36px !important;
-                                    height: 36px !important;
-                                    font-size: 1rem !important;
-                                    opacity: 0.65 !important;
-                                }
-                                .modal-bottom-bar {
-                                    width: min(94vw, 400px) !important;
-                                    bottom: max(8px, env(safe-area-inset-bottom, 8px)) !important;
-                                    padding: 6px 10px !important;
-                                    border-radius: 16px !important;
-                                    gap: 6px !important;
-                                }
-                                .modal-note-box {
-                                    padding: 4px 8px !important;
-                                }
-                                .modal-note-input {
-                                    font-size: 0.8rem !important;
-                                }
-                                .modal-bottom-bar .btn-neo {
-                                    padding: 5px 12px !important;
-                                    font-size: 0.8rem !important;
-                                }
-
-                                /* 8. Modal Xác Nhận Gửi Đơn */
-                                .custom-modal-backdrop {
-                                    padding: 8px !important;
-                                }
-                                .custom-modal-box {
-                                    padding: 16px !important;
-                                    border-radius: 18px !important;
-                                }
-                                .custom-modal-box .form-control {
-                                    font-size: 16px !important;
-                                }
-                                /* 9. Nút Tròn Nổi & Khung Xem Ghi Chú / Comment Khách (VisionOS Style) */
-                                .floating-comment-wrapper {
-                                    bottom: 80px !important;
-                                    right: 14px !important;
-                                }
-                                .btn-floating-comments {
-                                    width: 46px !important;
-                                    height: 46px !important;
-                                    font-size: 20px !important;
-                                }
-                                .floating-comments-panel {
-                                    bottom: 135px !important;
-                                    right: 10px !important;
-                                    left: 10px !important;
-                                    width: auto !important;
-                                    max-width: min(420px, calc(100vw - 20px)) !important;
-                                    margin: 0 auto !important;
-                                    max-height: 60vh !important;
-                                }
-                                .comments-panel-body {
-                                    max-height: calc(60vh - 65px) !important;
-                                }
-                            }
-
-                            /* ==================================================== */
-                            /* NÚT TRÒN NỔI & BẢNG COMMENT / GHI CHÚ KHÁCH HÀNG */
-                            /* ==================================================== */
-                            .floating-comment-wrapper {
-                                position: fixed;
-                                bottom: 95px;
-                                right: 24px;
-                                z-index: 1040;
-                                transition: transform 0.3s ease;
-                            }
-
-                            .btn-floating-comments {
-                                width: 52px;
-                                height: 52px;
-                                border-radius: 50%;
-                                background: linear-gradient(135deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.98) 100%);
-                                backdrop-filter: blur(20px);
-                                -webkit-backdrop-filter: blur(20px);
-                                border: 2px solid rgba(255, 255, 255, 0.4);
-                                color: #ffffff;
-                                font-size: 22px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                cursor: pointer;
-                                box-shadow: 0 10px 28px rgba(14, 165, 233, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.4);
-                                transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-                                position: relative;
-                                outline: none;
-                            }
-
-                            .btn-floating-comments:hover {
-                                transform: scale(1.08) translateY(-2px);
-                                box-shadow: 0 14px 34px rgba(14, 165, 233, 0.7);
-                                color: #ffffff;
-                            }
-
-                            .btn-floating-comments.has-notes {
-                                animation: commentPulse 2.8s infinite ease-in-out;
-                            }
-
-                            @keyframes commentPulse {
-                                0%, 100% {
-                                    box-shadow: 0 10px 28px rgba(14, 165, 233, 0.5);
-                                }
-                                50% {
-                                    box-shadow: 0 10px 32px rgba(245, 158, 11, 0.75), 0 0 0 5px rgba(245, 158, 11, 0.2);
-                                }
-                            }
-
-                            .comment-badge {
-                                position: absolute;
-                                top: -4px;
-                                right: -4px;
-                                background: #ef4444;
-                                color: #ffffff;
-                                font-size: 0.72rem;
-                                font-weight: 800;
-                                min-width: 22px;
-                                height: 22px;
-                                border-radius: 11px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                padding: 0 5px;
-                                border: 2px solid #0b0f17;
-                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-                            }
-
-                            /* Bảng nổi chi tiết ghi chú & dặn dò (VisionOS Panel) */
-                            .floating-comments-panel {
-                                position: fixed;
-                                bottom: 155px;
-                                right: 24px;
-                                width: 380px;
-                                max-height: 520px;
-                                background: rgba(15, 23, 42, 0.94);
-                                backdrop-filter: blur(28px);
-                                -webkit-backdrop-filter: blur(28px);
-                                border: 1px solid rgba(255, 255, 255, 0.18);
-                                border-top: 1px solid rgba(56, 189, 248, 0.5);
-                                border-radius: 20px;
-                                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(14, 165, 233, 0.2);
-                                z-index: 1045;
-                                display: flex;
-                                flex-direction: column;
-                                overflow: hidden;
-                                animation: panelPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-                            }
-
-                            @keyframes panelPopIn {
-                                from {
-                                    opacity: 0;
-                                    transform: scale(0.92) translateY(14px);
-                                }
-                                to {
-                                    opacity: 1;
-                                    transform: scale(1) translateY(0);
-                                }
-                            }
-
-                            .comments-panel-header {
-                                display: flex;
-                                align-items: center;
-                                justify-content: space-between;
-                                padding: 12px 16px;
-                                background: rgba(255, 255, 255, 0.04);
-                                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                            }
-
-                            .comments-panel-icon {
-                                width: 34px;
-                                height: 34px;
-                                border-radius: 10px;
-                                background: rgba(14, 165, 233, 0.2);
-                                color: #38bdf8;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                font-size: 16px;
-                                flex-shrink: 0;
-                            }
-
-                            .comments-panel-title {
-                                font-size: 0.92rem;
-                                font-weight: 700;
-                                color: #f8fafc;
-                                letter-spacing: 0.2px;
-                            }
-
-                            .comments-panel-subtitle {
-                                font-size: 0.75rem;
-                                color: #94a3b8;
-                            }
-
-                            .btn-hide-panel {
-                                background: rgba(255, 255, 255, 0.08);
-                                border: 1px solid rgba(255, 255, 255, 0.16);
-                                color: #cbd5e1;
-                                font-size: 0.75rem;
-                                font-weight: 600;
-                                padding: 5px 10px;
-                                border-radius: 10px;
-                                display: inline-flex;
-                                align-items: center;
-                                gap: 4px;
-                                cursor: pointer;
-                                transition: all 0.2s;
-                            }
-
-                            .btn-hide-panel:hover {
-                                background: rgba(255, 255, 255, 0.18);
-                                color: #ffffff;
-                            }
-
-                            .comments-panel-body {
-                                padding: 14px 16px;
-                                overflow-y: auto;
-                                max-height: 440px;
-                                display: flex;
-                                flex-direction: column;
-                                gap: 10px;
-                            }
-
-                            .panel-section-box {
-                                background: rgba(245, 158, 11, 0.1);
-                                border: 1px solid rgba(245, 158, 11, 0.3);
-                                border-radius: 12px;
-                                padding: 10px 12px;
-                            }
-
-                            .panel-section-box .section-label {
-                                font-size: 0.78rem;
-                                font-weight: 700;
-                                color: #fcd34d;
-                                margin-bottom: 4px;
-                            }
-
-                            .panel-section-box .section-content {
-                                font-size: 0.84rem;
-                                line-height: 1.4;
-                                white-space: pre-wrap;
-                                word-break: break-word;
-                            }
-
-                            .btn-copy-notes-sm {
-                                background: rgba(56, 189, 248, 0.15);
-                                border: 1px solid rgba(56, 189, 248, 0.3);
-                                color: #38bdf8;
-                                font-size: 0.72rem;
-                                font-weight: 600;
-                                padding: 3px 8px;
-                                border-radius: 8px;
-                                cursor: pointer;
-                                transition: all 0.2s;
-                                display: inline-flex;
-                                align-items: center;
-                                gap: 4px;
-                            }
-
-                            .btn-copy-notes-sm:hover {
-                                background: rgba(56, 189, 248, 0.3);
-                                color: #ffffff;
-                            }
-
-                            .panel-notes-list {
-                                display: flex;
-                                flex-direction: column;
-                                gap: 8px;
-                            }
-
-                            .panel-note-item {
-                                background: rgba(30, 41, 59, 0.6);
-                                border: 1px solid rgba(255, 255, 255, 0.08);
-                                border-radius: 12px;
-                                padding: 10px 12px;
-                                cursor: pointer;
-                                transition: all 0.2s ease;
-                                display: flex;
-                                flex-direction: column;
-                                gap: 4px;
-                            }
-
-                            .panel-note-item:hover {
-                                background: rgba(30, 41, 59, 0.9);
-                                border-color: rgba(56, 189, 248, 0.4);
-                                transform: translateX(2px);
-                            }
-
-                            .panel-note-item-top {
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                            }
-
-                            .panel-note-photo-name {
-                                font-size: 0.8rem;
-                                font-weight: 700;
-                                font-family: monospace;
-                                color: #38bdf8;
-                                display: inline-flex;
-                                align-items: center;
-                                gap: 5px;
-                            }
-
-                            .panel-note-action-hint {
-                                font-size: 0.7rem;
-                                color: #64748b;
-                                display: inline-flex;
-                                align-items: center;
-                                gap: 2px;
-                            }
-
-                            .panel-note-item:hover .panel-note-action-hint {
-                                color: #94a3b8;
-                            }
-
-                            .panel-note-text {
-                                font-size: 0.82rem;
-                                color: #f1f5f9;
-                                line-height: 1.35;
-                                word-break: break-word;
-                                font-style: italic;
-                            }
-                        </style>
+                        <title>Tuấn Photo Studio — Chọn &amp; Tải Ảnh Khách Hàng</title>
+                        <link rel="icon" href="assets/images/favicon.ico">
+
+                        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=2">
                     </head>
 
-                    <body>
+                    <body class="warm-sand-body">
 
-                        <!-- Header Navigation -->
-                        <nav class="navbar navbar-dark navbar-glass mb-4 fixed-top">
+                        <!-- Editorial Header Navigation -->
+                        <nav id="editorialNav" class="editorial-nav">
                             <div class="container d-flex justify-content-between align-items-center">
-                                <a class="navbar-brand d-flex align-items-center" href="tcController">
-                                    <img src="tuan.jpg" alt="Logo" class="nav-logo me-2" width="34" height="34">
+                                <a class="brand-lockup d-flex flex-row align-items-center gap-2" href="/">
+                                    <img src="tuan.jpg" alt="Tuấn Photo" class="nav-logo-badge" width="38" height="38">
                                     <div>
-                                        <div class="fw-bold text-white lh-1">Tuan Hoa Photo</div>
-                                        <small class="text-white-50 d-none d-sm-block" style="font-size: 0.72rem;">Hệ thống lọc & tải ảnh Google Drive</small>
+                                        <div class="brand-wordmark">TUẤN PHOTO</div>
+                                        <div class="brand-sub d-none d-sm-block">THE HOUSE OF PORTRAITS</div>
                                     </div>
                                 </a>
 
-                                <a href="https://zalo.me/0388520391" target="_blank"
-                                    class="btn btn-sm btn-outline-info rounded-pill px-3 py-1 glass-input border-0 d-flex align-items-center" title="Liên hệ Studio Tuấn Hoa">
-                                    <i class="bi bi-telephone-fill me-1 text-info"></i>
-                                    <span class="small fw-semibold">0388.520.391</span>
-                                </a>
+                                <div class="d-flex align-items-center gap-2">
+                                    <a href="https://zalo.me/0388520391" target="_blank"
+                                        class="btn-editorial-outline" title="Liên hệ Studio Tuấn Photo">
+                                        <i class="bi bi-telephone-fill"></i>
+                                        <span>0388.520.391</span>
+                                    </a>
+                                </div>
                             </div>
                         </nav>
 
                         <!-- Main Workspace Container -->
-                        <div class="container" style="margin-top: 85px;">
+                        <div class="container portal-main">
+                            <% String curId = (String) request.getAttribute("currentId"); if (curId == null) curId = "";
+                               String curFilter = (String) request.getAttribute("currentFilter"); if (curFilter == null) curFilter = "";
+                               boolean hasCurrentAlbum = !curId.trim().isEmpty();
+                            %>
 
-                            <!-- Search & Filter Panel -->
-                            <div class="glass-panel mb-3 search-panel-box">
-                                <% String curId=(String) request.getAttribute("currentId"); if(curId==null) curId="" ;
-                                    String curFilter=(String) request.getAttribute("currentFilter"); if(curFilter==null)
-                                    curFilter="" ; 
-                                    boolean hasCurrentAlbum = !curId.trim().isEmpty();
-                                %>
+                            <% if (hasCurrentAlbum) { %>
+                                <!-- Search & Filter Panel (Active Album) -->
+                                <div class="glass-panel mb-3 search-panel-box">
                                     <form action="tcController" method="get" id="searchForm">
-                                        <% if (hasCurrentAlbum) { %>
-                                            <!-- Khi đã có album: thanh tìm kiếm tức thì 100% chiều ngang siêu gọn chuẩn iOS Photos -->
-                                            <div class="input-group w-100">
-                                                <span class="input-group-text glass-input border-end-0 py-2"><i class="bi bi-funnel text-warning"></i></span>
-                                                <input type="text" name="txtFilter" id="txtFilterInput"
-                                                    class="form-control glass-input border-start-0 border-end-0 py-2"
-                                                    placeholder="Tìm tên ảnh hoặc số (vd: 001, cưới, DSC)..."
-                                                    value="<%= escapeHtml(curFilter) %>">
-                                                <button type="button" class="btn btn-outline-secondary glass-input border-start-0 text-white-50" 
-                                                    id="btnClearFilter" style="display:none;" onclick="clearFilterText()" title="Xóa bộ lọc">
-                                                    <i class="bi bi-x-circle-fill"></i>
-                                                </button>
-                                            </div>
-                                        <% } else { %>
-                                            <!-- Khi chưa có album: hiển thị form nhập link Drive -->
-                                            <div class="row g-2 align-items-end">
-                                                <div class="col-lg-8 col-md-7">
-                                                    <label class="form-label text-white-50 small fw-medium mb-1">ID Thư Mục Hoặc Đường Link Google Drive</label>
-                                                    <div class="input-group">
-                                                        <span class="input-group-text glass-input border-end-0"><i class="bi bi-folder2-open text-info"></i></span>
-                                                        <input type="text" name="txtLink" id="txtLinkInput"
-                                                            class="form-control glass-input border-start-0"
-                                                            placeholder="Dán link thư mục Google Drive tại đây..."
-                                                            value="<%= escapeHtml(curId) %>">
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-4 col-md-5">
-                                                    <button type="submit" name="action" value="view"
-                                                        class="btn btn-neo btn-primary-glow w-100">
-                                                        <i class="bi bi-search me-2"></i>Mở Album Ảnh
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        <% } %>
+                                        <div class="input-group w-100">
+                                            <span class="input-group-text glass-input border-end-0 py-2">
+                                                <i class="bi bi-search" style="color: var(--ws-bronze);"></i>
+                                            </span>
+                                            <input type="text" name="txtFilter" id="txtFilterInput"
+                                                class="form-control glass-input border-start-0 border-end-0 py-2"
+                                                placeholder="Tìm tên ảnh hoặc mã số (vd: 001, DSC, cuoi)..."
+                                                value="<%= escapeHtml(curFilter) %>">
+                                            <button type="button" class="btn btn-outline-secondary glass-input border-start-0"
+                                                id="btnClearFilter" style="display:none;" onclick="clearFilterText()" title="Xóa bộ lọc">
+                                                <i class="bi bi-x-circle-fill"></i>
+                                            </button>
+                                        </div>
                                         <% if (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) { %>
                                             <input type="hidden" name="picks" value="<%= escapeHtml(request.getParameter("picks")) %>">
                                         <% } %>
                                     </form>
-                            </div>
-
-                            <% List<ImageModel> list = (List<ImageModel>) request.getAttribute("dsAnh");
-                                    if (list == null) list = new ArrayList<>();
-
-                                        if (!list.isEmpty()) {
-                                        %>
-                                        <!-- Global Data Object for Frontend Logic -->
-                                        <script>
-                                            var allImagesData = [
-                    <% for (int i = 0; i < list.size(); i++) { 
-                        ImageModel img = list.get(i); 
-                    %>
-                                                    {
-                                                        index: <%= i %>,
-                                                    name: "<%= escapeJs(img.name) %>",
-                                                        link: "<%= escapeJs(img.link) %>",
-                                                            thumbLink: "<%= escapeJs(img.thumbLink) %>",
-                                                                hdLink: "<%= escapeJs(img.hdLink) %>",
-                                                                    cardId: "card-<%= i %>"
-                                            }<%= (i < list.size() - 1) ? "," : "" %>
-                    <% } %>
-                ];
-                                        </script>
-
-                                        <!-- Action & Stat Bar (Dạng Chips cuộn ngang mượt mà trên mobile) -->
-                                        <div class="glass-panel p-2 mb-3 action-stat-bar">
-                                            <span class="badge bg-info bg-opacity-10 border border-info border-opacity-25 text-info rounded-pill px-3 py-2 d-flex align-items-center">
-                                                <i class="bi bi-images me-1"></i><b id="totalImgBadge"><%= list.size() %></b>&nbsp;ảnh
-                                            </span>
-                                            <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="toggleSelectAll()">
-                                                <i class="bi bi-check-all me-1"></i> Chọn tất cả
-                                            </button>
-                                            <button id="btnShowSelected" class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="toggleShowSelectedOnly()">
-                                                <i class="bi bi-funnel me-1"></i> Xem ảnh đã chọn
-                                            </button>
-                                            <button id="btnShowNoted" class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="toggleShowNotedOnly()" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
-                                                <i class="bi bi-chat-left-dots-fill me-1"></i> Ảnh có ghi chú <span id="badgeBtnShowNoted" class="badge bg-warning text-dark rounded-pill ms-1" style="display: none;">0</span>
-                                            </button>
-                                            <button id="btnShare" class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="shortenAndCopyLink()">
-                                                <i class="bi bi-share-fill me-1"></i> Chia sẻ link
-                                            </button>
-                                            <form action="tcController" method="get" class="d-inline m-0">
-                                                <input type="hidden" name="txtLink" value="<%= escapeHtml(curId) %>">
-                                                <input type="hidden" name="txtFilter" value="<%= escapeHtml(curFilter) %>">
-                                                <button type="submit" name="action" value="download" class="btn btn-neo btn-success-glow btn-sm px-3 text-nowrap">
-                                                    <i class="bi bi-cloud-arrow-down-fill me-1"></i> Tải Full ZIP
-                                                </button>
+                                </div>
+                            <% } else { %>
+                                <!-- Warm Sand Editorial Hero Card (Empty State) -->
+                                <div class="editorial-hero-card">
+                                    <div class="editorial-hero-grid">
+                                        <div class="editorial-hero-copy">
+                                            <div class="editorial-kicker">CLIENT GALLERY DELIVERY · STUDIO PORTRAITS</div>
+                                            <h1 class="editorial-hero-title">Chọn &amp; Lưu Giữ Bộ Ảnh Đẹp Nhất</h1>
+                                            <p class="editorial-hero-desc">
+                                                Dán đường link thư mục Google Drive hoặc mã Album do Studio Tuấn Photo cung cấp để xem ảnh độ nét cao, ghi chú chỉnh sửa chi tiết và chốt đơn nhanh chóng.
+                                            </p>
+                                            <form action="tcController" method="get" id="searchForm">
+                                                <div class="row g-2 align-items-end">
+                                                    <div class="col-12 col-sm-8">
+                                                        <label for="txtLinkInput" class="form-label small fw-semibold mb-1" style="color: var(--ws-bronze-dark);">
+                                                            Link Thư Mục Google Drive hoặc Mã Album
+                                                        </label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text glass-input border-end-0">
+                                                                <i class="bi bi-folder2-open" style="color: var(--ws-bronze);"></i>
+                                                            </span>
+                                                            <input type="text" name="txtLink" id="txtLinkInput"
+                                                                class="form-control glass-input border-start-0"
+                                                                placeholder="Dán link thư mục Google Drive tại đây..."
+                                                                value="<%= escapeHtml(curId) %>">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <button type="submit" name="action" value="view"
+                                                            class="btn-editorial-dark w-100 py-2">
+                                                            <i class="bi bi-images"></i> Mở Album Ảnh
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <% if (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) { %>
+                                                    <input type="hidden" name="picks" value="<%= escapeHtml(request.getParameter("picks")) %>">
+                                                <% } %>
                                             </form>
                                         </div>
+                                        <div class="editorial-hero-media">
+                                            <img src="assets/images/hero-1.webp" alt="Tuấn Photo Editorial Portrait" loading="eager">
+                                        </div>
+                                    </div>
+                                </div>
+                            <% } %>
 
-                                        <!-- Banner thông báo khi mở link xem ảnh đã chọn (?picks=...) -->
-                                        <div id="picksBanner" class="glass-panel p-2 mb-3 align-items-center justify-content-between gap-2 border border-info border-opacity-40" style="display: none; background: rgba(14, 165, 233, 0.12); border-radius: 12px;">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background: rgba(56, 189, 248, 0.2); color: #38bdf8; font-size: 16px; flex-shrink: 0;">
-                                                    <i class="bi bi-bookmark-check-fill"></i>
+                            <% List<ImageModel> list = (List<ImageModel>) request.getAttribute("dsAnh");
+                               if (list == null) list = new ArrayList<>();
+                               if (!list.isEmpty()) {
+                            %>
+                                <!-- Global Data Object for Frontend Logic -->
+                                <script>
+                                    var allImagesData = [
+                                    <% for (int i = 0; i < list.size(); i++) {
+                                        ImageModel img = list.get(i);
+                                    %>
+                                        {
+                                            index: <%= i %>,
+                                            name: "<%= escapeJs(img.name) %>",
+                                            link: "<%= escapeJs(img.link) %>",
+                                            thumbLink: "<%= escapeJs(img.thumbLink) %>",
+                                            hdLink: "<%= escapeJs(img.hdLink) %>",
+                                            cardId: "card-<%= i %>"
+                                        }<%= (i < list.size() - 1) ? "," : "" %>
+                                    <% } %>
+                                    ];
+                                </script>
+
+                                <!-- Action & Stat Bar -->
+                                <div class="glass-panel mb-3 action-stat-bar">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="ws-count-pill">
+                                            <i class="bi bi-images me-1"></i><b id="totalImgBadge"><%= list.size() %></b> ảnh
+                                        </span>
+                                        <button type="button" class="btn btn-sm btn-editorial-outline" onclick="toggleSelectAll()">
+                                            <i class="bi bi-check-all me-1"></i> Chọn tất cả
+                                        </button>
+                                        <button type="button" id="btnShowSelected" class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="toggleShowSelectedOnly()">
+                                            <i class="bi bi-funnel me-1"></i> Xem ảnh đã chọn
+                                        </button>
+                                        <button type="button" id="btnShowNoted" class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="toggleShowNotedOnly()" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
+                                            <i class="bi bi-chat-left-dots-fill me-1"></i> Ảnh có ghi chú <span id="badgeBtnShowNoted" class="badge bg-warning text-dark rounded-pill ms-1" style="display: none;">0</span>
+                                        </button>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <button type="button" id="btnShare" class="btn btn-sm btn-editorial-outline" onclick="shortenAndCopyLink()">
+                                            <i class="bi bi-share-fill me-1"></i> Chia sẻ link
+                                        </button>
+                                        <form action="tcController" method="get" class="d-inline m-0">
+                                            <input type="hidden" name="txtLink" value="<%= escapeHtml(curId) %>">
+                                            <input type="hidden" name="txtFilter" value="<%= escapeHtml(curFilter) %>">
+                                            <button type="submit" name="action" value="download" class="btn-editorial-dark btn-sm text-nowrap">
+                                                <i class="bi bi-cloud-arrow-down-fill"></i> Tải Full ZIP
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Picks Banner (?picks=...) -->
+                                <div id="picksBanner" class="glass-panel mb-3 align-items-center justify-content-between gap-2" style="display: none;">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background: var(--ws-bronze); color: #fff; font-size: 15px; flex-shrink: 0;">
+                                            <i class="bi bi-bookmark-check-fill"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold fs-6" style="color: var(--ws-ink);">Đang xem <span id="picksBannerCount" style="color: var(--ws-bronze-dark);" class="fw-bolder">0</span> ảnh đã chọn</div>
+                                            <div class="small picks-banner-desc" style="color: var(--ws-muted);">Bấm ảnh để bỏ/thêm rồi bấm "Chốt lại" để cập nhật danh sách mới.</div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2 ms-auto flex-shrink-0 flex-wrap">
+                                        <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-1" onclick="toggleCommentsDrawer()" id="btnBannerViewNotes" style="display: none;" title="Xem ghi chú của khách">
+                                            <i class="bi bi-chat-left-text-fill me-1"></i> Ghi chú (<span id="bannerNotesCount">0</span>)
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-1" onclick="toggleShowNotedOnly()" id="btnBannerFilterNoted" style="display: none;" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
+                                            <i class="bi bi-funnel me-1"></i> Lọc ảnh ghi chú
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-editorial-outline" onclick="showAllPhotosFromBanner()" id="btnBannerShowAll" title="Xem tất cả">
+                                            <i class="bi bi-grid-fill me-1"></i> Tất cả
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-editorial-dark" onclick="openOrderModal()">
+                                            <i class="bi bi-pencil-square me-1"></i> Chốt lại
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Editorial 3:4 Photo Grid -->
+                                <div class="row g-2 g-md-3" id="galleryContainer">
+                                    <div id="noSearchResultMsg" class="col-12 py-5 text-center" style="display: none;">
+                                        <div class="glass-panel p-4 d-inline-block">
+                                            <i class="bi bi-search fs-1 mb-2 d-block" style="color: var(--ws-bronze);"></i>
+                                            <h5 class="font-editorial fw-bold" style="color: var(--ws-ink);">Không tìm thấy ảnh phù hợp</h5>
+                                            <p class="small mb-0" style="color: var(--ws-muted);">Thử tìm bằng từ khóa hoặc mã số khác.</p>
+                                        </div>
+                                    </div>
+                                    <% for (int i = 0; i < list.size(); i++) {
+                                        ImageModel img = list.get(i);
+                                        boolean isAboveFold = (i < 6);
+                                    %>
+                                        <div class="col-6 col-md-4 col-lg-2">
+                                            <div class="photo-card" id="card-<%= i %>"
+                                                data-name="<%= escapeHtml(img.name) %>"
+                                                data-link="<%= escapeHtml(img.link) %>"
+                                                data-thumb="<%= escapeHtml(img.thumbLink) %>"
+                                                data-hd="<%= escapeHtml(img.hdLink) %>"
+                                                onclick="openModalByIndex(<%= i %>)">
+
+                                                <div class="img-wrapper">
+                                                    <div class="skeleton-loader" id="skel-<%= i %>"></div>
+
+                                                    <div class="btn-select-item"
+                                                        onclick="toggleItemClick(event, this)" title="Chọn ảnh này">
+                                                        <i class="bi bi-check-lg fw-bold"></i>
+                                                    </div>
+
+                                                    <div class="btn-quick-dl"
+                                                        onclick="quickDownloadSingle(event, <%= i %>)"
+                                                        title="Tải nhanh ảnh này">
+                                                        <i class="bi bi-download"></i>
+                                                    </div>
+
+                                                    <div class="badge-card-note" id="card-note-badge-<%= i %>" style="display: none;" title="Ảnh có ghi chú">
+                                                        <i class="bi bi-chat-left-dots-fill"></i> Ghi chú
+                                                    </div>
+
+                                                    <img src="<%= img.thumbLink %>" class="gallery-img"
+                                                        <%= isAboveFold ? "fetchpriority=\"high\"" : "loading=\"lazy\" decoding=\"async\"" %>
+                                                        alt="<%= escapeHtml(img.name) %>"
+                                                        onload="this.classList.add('loaded'); document.getElementById('skel-<%= i %>').style.display='none';"
+                                                        onerror="handleThumbError(this)">
                                                 </div>
-                                                <div>
-                                                    <div class="text-white fw-bold fs-6">Đang xem <span id="picksBannerCount" class="text-info fw-bolder">0</span> ảnh đã chọn</div>
-                                                    <div class="text-white-50 small picks-banner-desc">Bấm ảnh để bỏ/thêm rồi bấm "Chốt danh sách" cập nhật lại.</div>
+
+                                                <div class="file-name">
+                                                    <%= escapeHtml(img.name) %>
                                                 </div>
-                                            </div>
-                                            <div class="d-flex gap-2 ms-auto flex-shrink-0">
-                                                <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-1" onclick="toggleCommentsDrawer()" id="btnBannerViewNotes" style="display: none;" title="Xem ghi chú của khách">
-                                                    <i class="bi bi-chat-left-text-fill me-1"></i> Ghi chú (<span id="bannerNotesCount">0</span>)
-                                                </button>
-                                                <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-1" onclick="toggleShowNotedOnly()" id="btnBannerFilterNoted" style="display: none;" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
-                                                    <i class="bi bi-funnel me-1"></i> Lọc ảnh ghi chú
-                                                </button>
-                                                <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-2 py-1" onclick="showAllPhotosFromBanner()" id="btnBannerShowAll" title="Xem tất cả">
-                                                    <i class="bi bi-grid-fill me-1"></i> Tất cả
-                                                </button>
-                                                <button type="button" class="btn btn-sm btn-neo btn-success-glow rounded-pill px-3 py-1" onclick="openOrderModal()">
-                                                    <i class="bi bi-pencil-square me-1"></i> Chốt lại
-                                                </button>
                                             </div>
                                         </div>
+                                    <% } %>
+                                </div>
 
-                                        <!-- Optimized Photo Grid -->
-                                        <div class="row g-2 g-md-3" id="galleryContainer">
-                                            <!-- Trạng thái không tìm thấy kết quả khi lọc -->
-                                            <div id="noSearchResultMsg" class="col-12 py-5 text-center" style="display: none;">
-                                                <div class="glass-panel p-4 d-inline-block">
-                                                    <i class="bi bi-search text-warning fs-1 mb-2 d-block"></i>
-                                                    <h5 class="text-white">Không tìm thấy ảnh phù hợp</h5>
-                                                    <p class="text-white-50 small mb-0">Thử tìm bằng từ khóa hoặc mã số khác.</p>
-                                                </div>
-                                            </div>
-                                            <% for (int i=0; i < list.size(); i++) { 
-                                                ImageModel img = list.get(i); 
-                                                boolean isAboveFold = (i < 6); 
-                                            %>
-                                                <div class="col-6 col-md-4 col-lg-2">
-                                                    <div class="photo-card" id="card-<%= i %>"
-                                                        data-name="<%= escapeHtml(img.name) %>"
-                                                        data-link="<%= escapeHtml(img.link) %>"
-                                                        data-thumb="<%= escapeHtml(img.thumbLink) %>"
-                                                        data-hd="<%= escapeHtml(img.hdLink) %>"
-                                                        onclick="openModalByIndex(<%= i %>)">
+                                <!-- Floating Selection Dock -->
+                                <div class="floating-bar" id="floatingBar">
+                                    <div class="selected-info d-flex align-items-center">
+                                        <span class="d-none d-sm-inline me-1">Đã chọn:</span>
+                                        <span class="badge rounded-pill px-2 py-1 fw-bold fs-6 me-1" style="background: var(--ws-sand-300); color: var(--ws-ink);" id="selectedCount">0</span>
+                                        <span class="small" style="color: rgba(247, 244, 240, 0.78);">ảnh</span>
+                                        <button type="button" class="btn btn-link p-0 ms-2 text-decoration-none" style="color: rgba(247, 244, 240, 0.7);" onclick="clearSelection()" title="Bỏ chọn tất cả">
+                                            <i class="bi bi-x-circle-fill" style="font-size: 1rem;"></i>
+                                        </button>
+                                    </div>
 
-                                                        <div class="skeleton-loader" id="skel-<%= i %>"></div>
+                                    <div class="btn-group-actions">
+                                        <button type="button" class="btn btn-sm btn-outline-light btn-icon-mobile rounded-pill" onclick="copyOrSearchString()" title="Sao chép cú pháp Windows Explorer (OR)">
+                                            <i class="bi bi-clipboard-check"></i>
+                                            <span class="ms-1 d-none d-md-inline">Copy mã OR</span>
+                                        </button>
 
-                                                        <!-- Checkbox nút tròn -->
-                                                        <div class="btn-select-item"
-                                                            onclick="toggleItemClick(event, this)" title="Chọn ảnh này">
-                                                            <i class="bi bi-check-lg fw-bold"></i>
-                                                        </div>
+                                        <form action="tcController" method="post" id="downloadSelectedForm" class="d-inline m-0">
+                                            <input type="hidden" name="action" value="downloadSelected">
+                                            <input type="hidden" name="selectedData" id="hiddenDataInput">
+                                            <input type="hidden" name="folderIdForLog" value="<%= escapeHtml(curId) %>">
+                                            <button type="button" id="btnSubmitDownload" onclick="submitDownloadSelected()" class="btn btn-neo btn-primary-glow btn-icon-mobile" title="Tải các ảnh đã chọn">
+                                                <i id="dlBtnIcon" class="bi bi-download"></i>
+                                                <span id="dlBtnText" class="ms-1 d-none d-md-inline">Tải Đã Chọn</span>
+                                            </button>
+                                        </form>
 
-                                                        <!-- Nút tải nhanh 1 tấm trên card -->
-                                                        <div class="btn-quick-dl"
-                                                            onclick="quickDownloadSingle(event, <%= i %>)"
-                                                            title="Tải nhanh ảnh này">
-                                                            <i class="bi bi-download"></i>
-                                                        </div>
+                                        <button type="button" class="btn-chot-order text-nowrap" onclick="openOrderModal()">
+                                            <i class="bi bi-check2-circle"></i> Chốt danh sách
+                                        </button>
+                                    </div>
+                                </div>
 
-                                                        <!-- Huy hiệu báo ảnh có ghi chú -->
-                                                        <div class="badge-card-note" id="card-note-badge-<%= i %>" style="display: none;" title="Ảnh có ghi chú">
-                                                            <i class="bi bi-chat-left-dots-fill"></i> Ghi chú
-                                                        </div>
-
-                                                        <!-- Thẻ ảnh tối ưu thumbnail nhẹ + lazy load + tự động thử lại khi lỗi -->
-                                                        <img src="<%= img.thumbLink %>" class="gallery-img"
-                                                            <%= isAboveFold ? "fetchpriority=\"high\"" : "loading=\"lazy\" decoding=\"async\"" %>
-                                                            alt="<%= escapeHtml(img.name) %>"
-                                                            onload="this.classList.add('loaded'); document.getElementById('skel-<%= i %>').style.display='none';"
-                                                            onerror="handleThumbError(this)">
-
-                                                        <div class="file-name">
-                                                            <%= escapeHtml(img.name) %>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            <% } %>
+                            <% } else if (hasCurrentAlbum) { %>
+                                <!-- Retry State when Album ID is valid but Drive API returns empty -->
+                                <div class="glass-panel text-center py-5 px-3">
+                                    <div class="mb-3">
+                                        <i class="bi bi-cloud-arrow-down-fill" style="font-size: 48px; color: var(--ws-bronze);"></i>
+                                    </div>
+                                    <h5 class="font-editorial fw-bold mt-2" style="color: var(--ws-ink);">Chưa tải được danh sách ảnh từ Google Drive</h5>
+                                    <p class="mx-auto mb-4" style="max-width: 520px; font-size: 0.94rem; color: var(--ws-muted);">
+                                        Hệ thống Google Drive có thể phản hồi chậm hoặc đang khởi động. Vui lòng bấm <b>"Tải lại album ngay"</b> để hệ thống quét lại trực tiếp.
+                                    </p>
+                                    <div class="d-inline-flex flex-wrap justify-content-center gap-3">
+                                        <a href="tcController?txtLink=<%= escapeHtml(curId) %>&action=view&refresh=true<%= (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) ? "&picks=" + URLEncoder.encode(request.getParameter("picks"), "UTF-8") : "" %>" class="btn-editorial-dark px-4 py-2">
+                                            <i class="bi bi-arrow-clockwise"></i> Tải lại album ngay
+                                        </a>
+                                        <a href="/" class="btn-editorial-outline px-4 py-2">
+                                            <i class="bi bi-house"></i> Về trang chủ
+                                        </a>
+                                    </div>
+                                </div>
+                            <% } else { %>
+                                <!-- 3-Step Editorial Guide -->
+                                <div class="row g-3 mt-1">
+                                    <div class="col-12 col-md-4">
+                                        <div class="ws-step-card">
+                                            <div class="ws-step-num">BƯỚC 01</div>
+                                            <h6 class="font-editorial fw-bold fs-5 mb-2" style="color: var(--ws-ink);">
+                                                <i class="bi bi-link-45deg me-1" style="color: var(--ws-bronze);"></i> Dán Link Drive
+                                            </h6>
+                                            <p class="small mb-0" style="color: var(--ws-muted);">
+                                                Dán đường link thư mục Google Drive hoặc mã Album do Studio Tuấn Photo gửi cho bạn vào khung phía trên.
+                                            </p>
                                         </div>
-
-                                        <!-- Floating Action Bar (Apple-style Glass Bottom Dock) -->
-                                        <div class="floating-bar" id="floatingBar">
-                                            <div class="selected-info text-white d-flex align-items-center">
-                                                <span class="d-none d-sm-inline">Đã chọn:</span>
-                                                <span class="badge bg-info text-dark rounded-pill px-2 py-1 fw-bold fs-6 ms-1 me-1" id="selectedCount">0</span>
-                                                <span class="small text-white-50">ảnh</span>
-                                                <button type="button" class="btn btn-link text-white-50 p-0 ms-2 text-decoration-none" onclick="clearSelection()" title="Bỏ chọn tất cả">
-                                                    <i class="bi bi-x-circle-fill" style="font-size: 1rem;"></i>
-                                                </button>
-                                            </div>
-                                            
-                                            <div class="btn-group-actions">
-                                                <button type="button" class="btn btn-sm btn-outline-warning btn-icon-mobile" onclick="copyOrSearchString()" title="Sao chép cú pháp Windows Explorer (OR)">
-                                                    <i class="bi bi-clipboard-check"></i>
-                                                    <span class="ms-1 d-none d-md-inline">Copy mã OR</span>
-                                                </button>
-
-                                                <form action="tcController" method="post" id="downloadSelectedForm" class="d-inline m-0">
-                                                    <input type="hidden" name="action" value="downloadSelected">
-                                                    <input type="hidden" name="selectedData" id="hiddenDataInput">
-                                                    <input type="hidden" name="folderIdForLog" value="<%= escapeHtml(curId) %>">
-                                                    <button type="button" id="btnSubmitDownload" onclick="submitDownloadSelected()" class="btn btn-neo btn-primary-glow btn-icon-mobile" title="Tải các ảnh đã chọn">
-                                                        <i id="dlBtnIcon" class="bi bi-download"></i>
-                                                        <span id="dlBtnText" class="ms-1 d-none d-md-inline">Tải Đã Chọn</span>
-                                                    </button>
-                                                </form>
-
-                                                <button type="button" class="btn btn-neo btn-success-glow btn-chot-order text-nowrap" onclick="openOrderModal()">
-                                                    <i class="bi bi-check2-circle me-1"></i> Chốt danh sách
-                                                </button>
-                                            </div>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <div class="ws-step-card">
+                                            <div class="ws-step-num">BƯỚC 02</div>
+                                            <h6 class="font-editorial fw-bold fs-5 mb-2" style="color: var(--ws-ink);">
+                                                <i class="bi bi-zoom-in me-1" style="color: var(--ws-bronze);"></i> Duyệt &amp; Ghi Chú
+                                            </h6>
+                                            <p class="small mb-0" style="color: var(--ws-muted);">
+                                                Chạm từng ảnh để phóng to kiểm tra nét, đánh dấu ảnh ưng ý và để lại dặn dò retouch ngay dưới ảnh.
+                                            </p>
                                         </div>
-
-                                        <% } else if (hasCurrentAlbum) { %>
-                                            <!-- Not Found State / Hỗ trợ thử lại tự động khi ID hợp lệ nhưng Drive chưa trả về ảnh -->
-                                            <div class="glass-panel text-center py-5">
-                                                <div class="mb-3">
-                                                    <i class="bi bi-cloud-arrow-down-fill text-info" style="font-size: 52px; opacity: 0.85;"></i>
-                                                </div>
-                                                <h5 class="mt-2 text-white fw-bold">Chưa tải được danh sách ảnh từ Google Drive</h5>
-                                                <p class="text-white-50 mx-auto mb-4" style="max-width: 520px; font-size: 0.95rem;">
-                                                    Hệ thống Google Drive có thể phản hồi chậm hoặc đang khởi động. Vui lòng bấm nút <b>"Tải lại album ngay"</b> bên dưới để hệ thống quét lại trực tiếp!
-                                                </p>
-                                                <div class="d-inline-flex flex-wrap justify-content-center gap-3">
-                                                    <a href="tcController?txtLink=<%= escapeHtml(curId) %>&action=view&refresh=true<%= (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) ? "&picks=" + URLEncoder.encode(request.getParameter("picks"), "UTF-8") : "" %>" class="btn btn-neo btn-primary-glow px-4 py-2">
-                                                        <i class="bi bi-arrow-clockwise me-2"></i> Tải lại album ngay
-                                                    </a>
-                                                    <a href="index.jsp" class="btn btn-neo btn-outline-light px-4 py-2">
-                                                        <i class="bi bi-house me-2"></i> Về trang chủ
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        <% } else { %>
-                                            <!-- Khi chưa mở album: Hướng dẫn sử dụng bảo mật & tinh gọn, không phô bày kho ảnh khách hàng -->
-                                            <div class="glass-panel text-center py-5 px-3 mt-4" style="border-radius: 20px;">
-                                                <div class="mb-3">
-                                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 60px; height: 60px; background: rgba(14, 165, 233, 0.15); color: #38bdf8;">
-                                                        <i class="bi bi-cloud-check-fill" style="font-size: 28px;"></i>
-                                                    </div>
-                                                </div>
-                                                <h5 class="text-white fw-bold mb-2">Hệ thống Lọc & Tải Ảnh Studio Tuấn Hoa</h5>
-                                                <p class="text-white-50 mx-auto mb-4" style="max-width: 520px; font-size: 0.95rem;">
-                                                    Vui lòng dán <b>đường link thư mục Google Drive</b> mà Studio đã cung cấp cho bạn vào ô tìm kiếm bên trên và bấm <b>"Mở Album Ảnh"</b> để xem và chọn ảnh.
-                                                </p>
-                                                <div class="row g-3 justify-content-center mx-auto" style="max-width: 680px;">
-                                                    <div class="col-12 col-md-4">
-                                                        <div class="p-3 h-100 rounded-3 text-start" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
-                                                            <div class="text-info fw-bold mb-1"><i class="bi bi-link-45deg me-1"></i> 1. Dán Link</div>
-                                                            <div class="text-white-50 small">Dán link thư mục Google Drive ảnh do Studio gửi.</div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-md-4">
-                                                        <div class="p-3 h-100 rounded-3 text-start" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
-                                                            <div class="text-warning fw-bold mb-1"><i class="bi bi-check2-circle me-1"></i> 2. Chọn Ảnh</div>
-                                                            <div class="text-white-50 small">Tích chọn các tấm ảnh ưng ý và ghi chú dặn dò.</div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-md-4">
-                                                        <div class="p-3 h-100 rounded-3 text-start" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
-                                                            <div class="text-success fw-bold mb-1"><i class="bi bi-send-check me-1"></i> 3. Chốt Đơn</div>
-                                                            <div class="text-white-50 small">Bấm chốt danh sách để gửi Studio chỉnh sửa ngay.</div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        <% } %>
-
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <div class="ws-step-card">
+                                            <div class="ws-step-num">BƯỚC 03</div>
+                                            <h6 class="font-editorial fw-bold fs-5 mb-2" style="color: var(--ws-ink);">
+                                                <i class="bi bi-send-check me-1" style="color: var(--ws-bronze);"></i> Chốt Danh Sách
+                                            </h6>
+                                            <p class="small mb-0" style="color: var(--ws-muted);">
+                                                Bấm <b>"Chốt danh sách"</b> để gửi mã chọn ảnh về Studio hoặc gửi nhanh qua Zalo 0388.520.391.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% } %>
                         </div>
 
                         <!-- ==================================================== -->
-                        <!-- GOOGLE DRIVE STYLE INTERACTIVE VIEWER (PINCH TO ZOOM) -->
+                        <!-- DARKROOM INTERACTIVE VIEWER (PINCH TO ZOOM / SWIPE)  -->
                         <!-- ==================================================== -->
                         <div id="imgModal" class="image-modal">
-
-                            <!-- Top Toolbar (Tối giản: Chỉ giữ đếm ảnh, tên và nút X đóng) -->
                             <div class="modal-top-bar">
                                 <div class="modal-title-info">
                                     <span class="modal-img-counter" id="modalCounter">1 / 1</span>
                                     <span class="modal-img-name" id="modalImgName">Tên ảnh.jpg</span>
                                 </div>
-
                                 <div class="modal-top-actions">
-                                    <!-- Đóng -->
-                                    <button class="btn-tool" onclick="closeModal()" title="Đóng (Esc)">
+                                    <span id="zoomBadge" class="modal-img-counter d-none d-sm-inline-block">100%</span>
+                                    <button type="button" class="btn-tool" onclick="closeModal()" title="Đóng (Esc)">
                                         <i class="bi bi-x-lg"></i>
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- Center Stage with Zoom & Pan Area -->
                             <div class="modal-stage" id="modalTouchArea">
-                                <div class="modal-nav-btn nav-prev" onclick="showPreviousImage(event)"
-                                    title="Ảnh trước (Mũi tên trái)">
+                                <div class="modal-nav-btn nav-prev" onclick="showPreviousImage(event)" title="Ảnh trước (Mũi tên trái)">
                                     <i class="bi bi-chevron-left"></i>
                                 </div>
-                                <div class="modal-nav-btn nav-next" onclick="showNextImage(event)"
-                                    title="Ảnh sau (Mũi tên phải)">
+                                <div class="modal-nav-btn nav-next" onclick="showNextImage(event)" title="Ảnh sau (Mũi tên phải)">
                                     <i class="bi bi-chevron-right"></i>
                                 </div>
-
-                                <!-- Image Target with Hardware Accelerated Transform -->
                                 <img class="modal-content-img" id="modalImgEl" alt="Preview Image">
                             </div>
 
-                            <!-- Bottom Floating Actions & Ghi chú ảnh -->
                             <div class="modal-bottom-bar" onclick="event.stopPropagation()">
                                 <div class="modal-note-box">
-                                    <i class="bi bi-chat-left-dots text-info me-2"></i>
+                                    <i class="bi bi-chat-left-dots me-2" style="color: var(--ws-sand-400);"></i>
                                     <input type="text" id="modalPhotoNoteInput" class="modal-note-input"
                                         placeholder="Ghi chú cho ảnh này (vd: xóa rác, ảnh cổng, bóp eo...)"
                                         oninput="handlePhotoNoteInput(this.value)">
@@ -1488,24 +398,23 @@
                                     </button>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-center gap-2 w-100">
-                                    <button id="modalCheckBtn" class="btn btn-neo btn-outline-light flex-grow-1"
+                                    <button type="button" id="modalCheckBtn" class="btn btn-neo btn-outline-light flex-grow-1"
                                         onclick="toggleModalSelection()">
                                         <i class="bi bi-circle me-1"></i> Chọn
                                     </button>
-                                    <button class="btn btn-neo btn-primary-glow flex-grow-1" onclick="downloadCurrentModalPhoto()">
+                                    <button type="button" class="btn btn-neo btn-primary-glow flex-grow-1" onclick="downloadCurrentModalPhoto()">
                                         <i class="bi bi-download me-1"></i> Tải xuống
                                     </button>
                                 </div>
                             </div>
-
                         </div>
 
-                        <!-- Modal Chốt danh sách ảnh (Popup xác nhận gửi) -->
+                        <!-- Order Confirmation Modal (Warm Sand Light Surface) -->
                         <div id="orderModal" class="custom-modal-backdrop" onclick="closeOrderModal(event)">
-                            <div class="custom-modal-box glass-panel" onclick="event.stopPropagation()">
-                                <div class="d-flex justify-content-between align-items-center pb-3 border-bottom border-white border-opacity-10 mb-3">
-                                    <h5 class="m-0 text-white d-flex align-items-center gap-2 fs-5">
-                                        <i class="bi bi-check2-circle text-success fs-4"></i>
+                            <div class="custom-modal-box" onclick="event.stopPropagation()">
+                                <div class="d-flex justify-content-between align-items-center pb-3 mb-3" style="border-bottom: 1px solid var(--ws-divider);">
+                                    <h5 class="m-0 font-editorial fw-bold d-flex align-items-center gap-2 fs-5" style="color: var(--ws-ink);">
+                                        <i class="bi bi-check2-circle fs-4" style="color: var(--ws-bronze);"></i>
                                         <span id="orderModalTitle">Chốt danh sách ảnh chọn</span>
                                     </h5>
                                     <button type="button" class="btn-tool" style="width:32px; height:32px;" onclick="closeOrderModal()">
@@ -1513,61 +422,56 @@
                                     </button>
                                 </div>
 
-                                <!-- Thống kê nhanh -->
-                                <div class="glass-panel p-3 mb-3 border-0" style="background: rgba(255, 255, 255, 0.05); border-radius: 12px;">
+                                <div class="p-3 mb-3 rounded-3" style="background: var(--ws-sand-200); border: 1px solid var(--ws-divider);">
                                     <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-white-50 small">Tổng số ảnh đã chọn:</span>
-                                        <span class="badge bg-info text-dark fw-bold px-3 py-1 fs-6" id="modalSelectedCountBadge">0 ảnh</span>
+                                        <span class="small" style="color: var(--ws-muted);">Tổng số ảnh đã chọn:</span>
+                                        <span class="badge rounded-pill fw-bold px-3 py-1 fs-6" style="background: var(--ws-ink); color: var(--ws-cream);" id="modalSelectedCountBadge">0 ảnh</span>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center">
-                                        <span class="text-white-50 small">Số ảnh có kèm ghi chú:</span>
-                                        <span class="text-info fw-semibold small" id="modalNotedCountBadge">0 ảnh</span>
+                                        <span class="small" style="color: var(--ws-muted);">Số ảnh có kèm ghi chú:</span>
+                                        <span class="fw-semibold small" style="color: var(--ws-bronze-dark);" id="modalNotedCountBadge">0 ảnh</span>
                                     </div>
                                 </div>
 
-                                <!-- Form thông tin khách hàng -->
                                 <div class="mb-3">
-                                    <label class="form-label text-white-50 small fw-medium">Họ và tên của bạn <span class="text-danger">*</span></label>
+                                    <label class="form-label small fw-semibold" style="color: var(--ws-ink);">Họ và tên của bạn <span class="text-danger">*</span></label>
                                     <input type="text" id="orderClientName" class="form-control glass-input" placeholder="Ví dụ: Chị Lan Anh, Anh Tuấn...">
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label text-white-50 small fw-medium">Số điện thoại / Zalo <span class="text-danger">*</span></label>
+                                    <label class="form-label small fw-semibold" style="color: var(--ws-ink);">Số điện thoại / Zalo <span class="text-danger">*</span></label>
                                     <input type="tel" id="orderClientPhone" class="form-control glass-input" placeholder="Để Studio liên hệ khi làm xong ảnh...">
                                 </div>
 
                                 <div class="mb-3">
-                                    <label class="form-label text-white-50 small fw-medium">Dặn dò chung cho toàn bộ Album (Tùy chọn)</label>
+                                    <label class="form-label small fw-semibold" style="color: var(--ws-ink);">Dặn dò chung cho toàn bộ Album (Tùy chọn)</label>
                                     <textarea id="orderGeneralNote" class="form-control glass-input" rows="2" placeholder="Ví dụ: Chỉnh màu phong cách tự nhiên, gửi ảnh trước thứ 7..."></textarea>
                                 </div>
 
-                                <!-- Khung mã tìm kiếm OR -->
                                 <div class="mb-3">
                                     <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <label class="form-label text-white-50 small mb-0">Mã tìm kiếm danh sách ảnh (Chuẩn Windows):</label>
-                                        <button type="button" class="btn btn-link btn-sm text-info p-0 text-decoration-none" onclick="copyModalOrString()">
+                                        <label class="form-label small mb-0 fw-semibold" style="color: var(--ws-muted);">Mã tìm kiếm danh sách ảnh (Chuẩn Windows):</label>
+                                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" style="color: var(--ws-bronze-dark);" onclick="copyModalOrString()">
                                             <i class="bi bi-clipboard me-1"></i> Sao chép mã
                                         </button>
                                     </div>
-                                    <div class="p-2 rounded bg-black bg-opacity-40 border border-secondary border-opacity-25" style="font-family: monospace; font-size: 0.8rem; color: #38bdf8; max-height: 70px; overflow-y: auto;" id="modalOrCodePreview">
+                                    <div class="p-2 rounded" style="background: var(--ws-sand-200); border: 1px solid var(--ws-divider); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ws-bronze-dark); max-height: 70px; overflow-y: auto;" id="modalOrCodePreview">
                                         vlam_001 OR vlam_002
                                     </div>
                                 </div>
 
                                 <div class="pt-2 d-flex flex-column gap-2">
-                                    <button type="button" id="btnConfirmOrderSubmit" class="btn btn-neo btn-success-glow w-100 py-2 fs-6 fw-semibold" onclick="submitOrderConfirmation()">
-                                        <i class="bi bi-send-fill me-2"></i> Xác nhận chốt &amp; Gửi cho Studio
+                                    <button type="button" id="btnConfirmOrderSubmit" class="btn-editorial-dark w-100 py-2 fs-6 fw-semibold" onclick="submitOrderConfirmation()">
+                                        <i class="bi bi-send-fill"></i> Xác nhận chốt &amp; Gửi cho Studio
                                     </button>
-                                    <button type="button" id="btnConfirmZaloSubmit" class="btn btn-sm btn-outline-info w-100 py-2" onclick="sendOrderViaZalo()">
-                                        <i class="bi bi-chat-dots-fill me-2"></i> Gửi qua Zalo cho Studio (0388.520.391)
+                                    <button type="button" id="btnConfirmZaloSubmit" class="btn-editorial-bronze w-100 py-2" onclick="sendOrderViaZalo()">
+                                        <i class="bi bi-chat-dots-fill"></i> Gửi qua Zalo cho Studio (0388.520.391)
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- ==================================================== -->
-                        <!-- NÚT TRÒN NỔI & BẢNG COMMENT / GHI CHÚ CỦA KHÁCH -->
-                        <!-- ==================================================== -->
+                        <!-- Floating Notes Button & Drawer -->
                         <div id="floatingCommentWrapper" class="floating-comment-wrapper">
                             <button type="button" id="btnFloatingComments" class="btn-floating-comments" onclick="toggleCommentsDrawer()" title="Xem ghi chú &amp; dặn dò của khách">
                                 <i class="bi bi-chat-heart-fill"></i>
@@ -1575,7 +479,6 @@
                             </button>
                         </div>
 
-                        <!-- Bảng nổi chi tiết ghi chú & dặn dò (VisionOS Style, có thể cất đi, không làm vỡ giao diện) -->
                         <div id="floatingCommentsPanel" class="floating-comments-panel" style="display: none;">
                             <div class="comments-panel-header">
                                 <div class="d-flex align-items-center gap-2">
@@ -1593,17 +496,17 @@
                             </div>
 
                             <div class="comments-panel-body" id="commentsPanelBody">
-                                <!-- Dặn dò chung -->
                                 <div id="panelGeneralNoteBox" class="panel-section-box" style="display: none;">
                                     <div class="section-label">
-                                        <i class="bi bi-pin-angle-fill text-warning me-1"></i> Dặn dò chung của khách:
+                                        <i class="bi bi-pin-angle-fill me-1"></i> Dặn dò chung của khách:
                                     </div>
-                                    <div class="section-content text-warning" id="panelGeneralNoteText"></div>
+                                    <div class="section-content" id="panelGeneralNoteText"></div>
                                 </div>
 
-                                <!-- Tiêu đề danh sách ghi chú từng ảnh -->
                                 <div class="d-flex justify-content-between align-items-center mt-1">
-                                    <span class="text-white-50 small fw-bold"><i class="bi bi-camera-fill text-info me-1"></i> Ghi chú từng ảnh (<span id="panelNotesCount" class="text-info">0</span>):</span>
+                                    <span class="small fw-bold" style="color: var(--ws-muted);">
+                                        <i class="bi bi-camera-fill me-1" style="color: var(--ws-bronze);"></i> Ghi chú từng ảnh (<span id="panelNotesCount" style="color: var(--ws-bronze-dark);">0</span>):
+                                    </span>
                                     <div class="d-flex gap-1">
                                         <button type="button" class="btn-copy-notes-sm" onclick="toggleShowNotedOnly(); toggleCommentsDrawer();" title="Lọc chỉ hiển thị các ảnh này trên lưới">
                                             <i class="bi bi-funnel-fill"></i> Lọc trên lưới
@@ -1614,11 +517,18 @@
                                     </div>
                                 </div>
 
-                                <!-- Danh sách ảnh có ghi chú -->
                                 <div id="panelPhotoNotesList" class="panel-notes-list"></div>
                             </div>
                         </div>
 
+                        <script>
+                            window.addEventListener('scroll', function () {
+                                const nav = document.getElementById('editorialNav');
+                                if (nav) {
+                                    nav.classList.toggle('scrolled', window.scrollY > 12);
+                                }
+                            });
+                        </script>
                         <!-- ==================================================== -->
                         <!-- SCRIPTS -->
                         <!-- ==================================================== -->
