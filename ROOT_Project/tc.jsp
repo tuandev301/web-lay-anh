@@ -34,7 +34,7 @@
 
                         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
                         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=7">
+                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=8">
                     </head>
 
                     <body class="warm-sand-body">
@@ -320,7 +320,7 @@
                                             </div>
 
                                             <div class="btn-group-actions">
-                                                <button type="button" id="btnCompareDock" class="btn btn-sm btn-outline-light btn-icon-mobile" onclick="openCompareModal()" title="So sánh 2 ảnh đã chọn">
+                                                <button type="button" id="btnCompareDock" class="btn btn-sm btn-outline-light btn-icon-mobile d-none d-md-inline-flex" onclick="openCompareModal()" title="So sánh 2 ảnh đã chọn">
                                                     <i class="bi bi-layout-split"></i>
                                                     <span class="ms-1 d-none d-md-inline">So sánh</span>
                                                 </button>

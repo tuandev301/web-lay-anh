@@ -842,7 +842,7 @@ select.ws-select-clean:focus {
    =================================================================== */
 .floating-bar {
     position: fixed;
-    bottom: -120px;
+    bottom: -160px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1035;
@@ -1704,16 +1704,20 @@ select.ws-select-clean:focus {
     .file-name { font-size: 0.7rem !important; padding-top: 7px !important; }
 
     .floating-bar {
-        width: calc(100% - 16px) !important;
+        width: calc(100% - 14px) !important;
         bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
-        padding: 8px 12px !important;
+        padding: 8px 10px !important;
         gap: 6px !important;
-        justify-content: space-between !important;
     }
-    .floating-bar .btn-group-actions { border-left: none !important; padding-left: 0 !important; gap: 6px !important; }
-    .floating-bar .btn-chot-order { padding: 7px 12px !important; font-size: 0.74rem !important; }
-    .floating-bar .btn-icon-mobile { width: 34px !important; height: 34px !important; padding: 0 !important; }
+    .floating-bar:not(.active) {
+        bottom: -160px !important;
+    }
+    .floating-bar-main { gap: 6px !important; }
+    .floating-bar .btn-group-actions { border-left: none !important; padding-left: 0 !important; gap: 5px !important; }
+    .floating-bar .btn-chot-order { padding: 7px 11px !important; font-size: 0.72rem !important; letter-spacing: 0.04em !important; }
+    .floating-bar .btn-icon-mobile { width: 32px !important; height: 32px !important; padding: 0 !important; }
     .floating-bar .btn-icon-mobile span { display: none !important; }
+    .limit-status-pill { font-size: 0.68rem !important; padding: 2px 5px !important; }
 
     .modal-top-bar { height: 48px !important; padding: 0 12px !important; }
     .modal-img-name { max-width: 140px !important; font-size: 0.78rem !important; }
