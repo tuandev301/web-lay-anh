@@ -1714,7 +1714,7 @@ select.ws-select-clean:focus {
     }
     .floating-bar-main { gap: 6px !important; }
     .floating-bar .btn-group-actions { border-left: none !important; padding-left: 0 !important; gap: 5px !important; }
-    .floating-bar .btn-chot-order { padding: 7px 11px !important; font-size: 0.72rem !important; letter-spacing: 0.04em !important; }
+    .floating-bar .btn-chot-order { padding: 7px 10px !important; font-size: 0.76rem !important; letter-spacing: 0.01em !important; text-transform: none !important; font-weight: 600 !important; }
     .floating-bar .btn-icon-mobile { width: 32px !important; height: 32px !important; padding: 0 !important; }
     .floating-bar .btn-icon-mobile span { display: none !important; }
     .limit-status-pill { font-size: 0.68rem !important; padding: 2px 5px !important; }

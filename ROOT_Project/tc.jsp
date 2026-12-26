@@ -34,7 +34,7 @@
 
                         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
                         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=8">
+                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=9">
                     </head>
 
                     <body class="warm-sand-body">
@@ -1688,7 +1688,7 @@
                                         limitBadge.style.display = 'inline-block';
                                         if (count > ALBUM_MAX_LIMIT) {
                                             limitBadge.className = 'limit-status-pill is-over me-1';
-                                            limitBadge.innerText = '/ ' + ALBUM_MAX_LIMIT + ' (+' + (count - ALBUM_MAX_LIMIT) + ' thêm)';
+                                            limitBadge.innerText = '/ ' + ALBUM_MAX_LIMIT + ' (+' + (count - ALBUM_MAX_LIMIT) + ')';
                                         } else {
                                             limitBadge.className = 'limit-status-pill me-1';
                                             limitBadge.innerText = '/ ' + ALBUM_MAX_LIMIT;
@@ -1708,11 +1708,11 @@
                                 if (count === 1) {
                                     dlIcon.className = "bi bi-download me-2";
                                     dlText.innerText = "Tải 1 ảnh (Trực tiếp)";
-                                    dlBtn.className = "btn btn-neo btn-primary-glow text-nowrap";
+                                    dlBtn.className = "btn btn-neo btn-primary-glow btn-icon-mobile text-nowrap";
                                 } else {
                                     dlIcon.className = "bi bi-file-earmark-zip-fill me-2";
                                     dlText.innerText = "Tải " + count + " ảnh (Nén ZIP)";
-                                    dlBtn.className = "btn btn-neo btn-success-glow text-nowrap";
+                                    dlBtn.className = "btn btn-neo btn-success-glow btn-icon-mobile text-nowrap";
                                 }
 
                                 if (count > 0) bar.classList.add('active');
