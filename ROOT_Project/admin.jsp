@@ -9,7 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/css/warm-sand.css?v=2">
+    <link rel="stylesheet" href="assets/css/warm-sand.css?v=3">
 </head>
 
 <body class="warm-sand-body">
@@ -103,7 +103,7 @@
                 </button>
                 <button class="nav-btn" id="tabBtnAlbums" onclick="switchTab('albums')">
                     <i class="bi bi-images"></i> 📁 Kho Album
-                    <span class="nav-badge" style="background: rgba(255,255,255,0.2);" id="badgeAlbumCount">0</span>
+                    <span class="nav-badge" id="badgeAlbumCount">0</span>
                 </button>
                 <button class="nav-btn" id="tabBtnSettings" onclick="switchTab('settings')">
                     <i class="bi bi-gear-fill"></i> Cài Đặt
@@ -172,7 +172,7 @@
                             </div>
                         </div>
                         <div class="col-md-6 d-flex justify-content-md-end gap-2 flex-wrap">
-                            <select id="orderStatusFilter" class="form-select glass-input w-auto" onchange="filterOrders()">
+                            <select id="orderStatusFilter" class="form-select glass-input w-auto" style="min-width: 185px;" onchange="filterOrders()">
                                 <option value="all">Tất cả trạng thái</option>
                                 <option value="Mới nhận">Mới nhận</option>
                                 <option value="Đang sửa">Đang sửa</option>
@@ -977,7 +977,7 @@
                         <td class="text-end pe-4">
                             <div class="d-inline-flex gap-2">
                                 <button class="btn-glass-sm" onclick="openOrderDetailModal(${index})" title="Xem chi tiết đơn & ghi chú">
-                                    <i class="bi bi-eye"></i> Xem ghi chú
+                                    <i class="bi bi-eye"></i> Ghi chú
                                 </button>
                                 <a href="/?id=${encodeURIComponent(order.folderId)}&picks=${encodeURIComponent(getPhotoNamesFromOr(order.orString))}&orderId=${encodeURIComponent(order.orderId || '')}" target="_blank" class="btn-glass-sm" title="Mở album xem ảnh đã chọn">
                                     <i class="bi bi-box-arrow-up-right"></i>
@@ -1054,7 +1054,7 @@
                         <div class="row g-2">
                             <div class="col-6">
                                 <button class="btn-glass-sm w-100 justify-content-center py-2" onclick="openOrderDetailModal(${index})">
-                                    <i class="bi bi-eye"></i> Xem ghi chú
+                                    <i class="bi bi-eye"></i> Ghi chú
                                 </button>
                             </div>
                             <div class="col-6">
