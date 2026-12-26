@@ -29,59 +29,73 @@
                             content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
                         <meta name="referrer" content="no-referrer">
 
-                        <title>Tuấn Photo Studio — Chọn &amp; Tải Ảnh Khách Hàng</title>
-                        <link rel="icon" href="assets/images/favicon.ico">
+                        <title>Tuấn Photo — The House of Portraits | Chọn &amp; Tải Ảnh Drive</title>
+                        <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
 
                         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
                         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=5">
+                        <link rel="stylesheet" href="assets/css/warm-sand.css?v=6">
                     </head>
 
                     <body class="warm-sand-body">
 
-                        <!-- Editorial Header Navigation -->
-                        <nav id="editorialNav" class="editorial-nav">
-                            <div class="container d-flex justify-content-between align-items-center">
-                                <a class="brand-lockup d-flex flex-row align-items-center gap-2" href="/">
-                                    <img src="tuan.jpg" alt="Tuấn Photo" class="nav-logo-badge" width="38" height="38">
-                                    <div>
-                                        <div class="brand-wordmark">TUẤN PHOTO</div>
-                                        <div class="brand-sub d-none d-sm-block">THE HOUSE OF PORTRAITS</div>
-                                    </div>
+                        <!-- Crisp White Editorial Header Navigation (WEB Photo 1:1) -->
+                        <header id="editorialNav" class="editorial-nav">
+                            <div class="container header-inner">
+                                <a class="brand-lockup" href="/">
+                                    <span class="brand-wordmark">TUẤN PHOTO</span>
+                                    <span class="brand-sub">The House of Portraits</span>
                                 </a>
 
+                                <nav class="nav-desktop">
+                                    <a href="/" class="active">Trang chủ</a>
+                                    <a href="#quy-trinh">Quy trình</a>
+                                    <a href="https://web-photo-tuan.onrender.com/" target="_blank" rel="noopener">Thư viện Concept</a>
+                                    <a href="https://zalo.me/0388520391" target="_blank" rel="noopener">Liên hệ Studio</a>
+                                </nav>
+
                                 <div class="d-flex align-items-center gap-2">
-                                    <a href="https://zalo.me/0388520391" target="_blank"
-                                        class="btn-editorial-outline" title="Liên hệ Studio Tuấn Photo">
-                                        <i class="bi bi-telephone-fill"></i>
+                                    <a href="https://zalo.me/0388520391" target="_blank" rel="noopener"
+                                       class="account-pill-btn" title="Liên hệ Studio Tuấn Photo">
+                                        <i class="bi bi-telephone"></i>
                                         <span>0388.520.391</span>
                                     </a>
                                 </div>
                             </div>
-                        </nav>
+                        </header>
 
                         <!-- Main Workspace Container -->
-                        <div class="container portal-main">
+                        <main class="container portal-main">
                             <% String curId = (String) request.getAttribute("currentId"); if (curId == null) curId = "";
                                String curFilter = (String) request.getAttribute("currentFilter"); if (curFilter == null) curFilter = "";
                                boolean hasCurrentAlbum = !curId.trim().isEmpty();
                             %>
 
                             <% if (hasCurrentAlbum) { %>
-                                <!-- Search & Filter Panel (Active Album) -->
-                                <div class="glass-panel mb-3 search-panel-box">
+                                <!-- Active Album Editorial Header + Filter Form -->
+                                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                                    <div>
+                                        <p class="sec-eyebrow mb-1">Client Photo Delivery</p>
+                                        <h1 class="sec-heading mb-0" style="font-size: clamp(1.6rem, 2.8vw, 2.25rem);">Bộ Ảnh Google Drive</h1>
+                                    </div>
+                                    <a href="/" class="editorial-btn-outline" style="padding: 9px 16px;">
+                                        &larr; Đổi link khác
+                                    </a>
+                                </div>
+
+                                <div class="editorial-card mb-4 search-panel-box">
                                     <form action="tcController" method="get" id="searchForm">
                                         <div class="input-group w-100">
-                                            <span class="input-group-text glass-input border-end-0 py-2">
+                                            <span class="input-group-text glass-input py-2">
                                                 <i class="bi bi-search" style="color: var(--ws-bronze);"></i>
                                             </span>
                                             <input type="text" name="txtFilter" id="txtFilterInput"
-                                                class="form-control glass-input border-start-0 border-end-0 py-2"
-                                                placeholder="Tìm tên ảnh hoặc mã số (vd: 001, DSC, cuoi)..."
+                                                class="form-control glass-input py-2"
+                                                placeholder="Tìm nhanh theo mã số ảnh (vd: 001, IMG_24, DSC)..."
                                                 value="<%= escapeHtml(curFilter) %>">
-                                            <button type="button" class="btn btn-outline-secondary glass-input border-start-0"
-                                                id="btnClearFilter" style="display:none;" onclick="clearFilterText()" title="Xóa bộ lọc">
-                                                <i class="bi bi-x-circle-fill"></i>
+                                            <button type="button" class="btn btn-outline-secondary glass-input"
+                                                id="btnClearFilter" style="display:none; width:auto;" onclick="clearFilterText()" title="Xóa bộ lọc">
+                                                <i class="bi bi-x-lg"></i>
                                             </button>
                                         </div>
                                         <% if (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) { %>
@@ -90,55 +104,58 @@
                                     </form>
                                 </div>
                             <% } else { %>
-                                <!-- Warm Sand Editorial Hero Card (Empty State) -->
-                                <div class="editorial-hero-card">
-                                    <div class="editorial-hero-grid">
-                                        <div class="editorial-hero-copy">
-                                            <div class="editorial-kicker">CLIENT GALLERY DELIVERY · STUDIO PORTRAITS</div>
-                                            <h1 class="editorial-hero-title">Chọn &amp; Lưu Giữ Bộ Ảnh Đẹp Nhất</h1>
-                                            <p class="editorial-hero-desc">
-                                                Dán đường link thư mục Google Drive hoặc mã Album do Studio Tuấn Photo cung cấp để xem ảnh độ nét cao, ghi chú chỉnh sửa chi tiết và chốt đơn nhanh chóng.
-                                            </p>
+                                <!-- Editorial Split Hero matching web-photo-tuan (hero photo + stamp + Drive link form) -->
+                                <section class="about-grid" id="gioi-thieu">
+                                    <div class="about-media">
+                                        <div class="about-img-box">
+                                            <img src="assets/images/hero-2.webp" alt="Chân dung Tuấn Photo Studio" fetchpriority="high">
+                                        </div>
+                                        <div class="about-floating-stamp">
+                                            <span class="stamp-title">TUẤN PHOTO</span>
+                                            <span class="stamp-sub">Since 2021 · Portraits</span>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <p class="sec-eyebrow">The House of Portraits · Smart Drive Delivery</p>
+                                        <h1 class="sec-heading mb-3">
+                                            Chọn &amp; nhận ảnh <span class="script-flourish">tinh tế</span> qua Drive
+                                        </h1>
+                                        <p style="color: var(--ws-muted); line-height: 1.78; margin-bottom: 24px; font-size: 0.96rem;">
+                                            Dán đường link thư mục Google Drive hoặc mã Album do Tuấn Photo Studio cung cấp để xem ảnh độ nét cao, đánh dấu ảnh ưng ý, ghi chú retouch trực tiếp trên từng khung hình và chốt đơn nhanh chóng.
+                                        </p>
+
+                                        <div class="editorial-card p-4 mb-4">
                                             <form action="tcController" method="get" id="searchForm">
-                                                <div class="row g-2 align-items-end">
-                                                    <div class="col-12 col-sm-8">
-                                                        <label for="txtLinkInput" class="form-label small fw-semibold mb-1" style="color: var(--ws-bronze-dark);">
-                                                            Link Thư Mục Google Drive hoặc Mã Album
-                                                        </label>
-                                                        <div class="input-group">
-                                                            <span class="input-group-text glass-input border-end-0">
-                                                                <i class="bi bi-folder2-open" style="color: var(--ws-bronze);"></i>
-                                                            </span>
-                                                            <input type="text" name="txtLink" id="txtLinkInput"
-                                                                class="form-control glass-input border-start-0"
-                                                                placeholder="Dán link thư mục Google Drive tại đây..."
-                                                                value="<%= escapeHtml(curId) %>">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-12 col-sm-4">
-                                                        <button type="submit" name="action" value="view"
-                                                            class="btn-editorial-dark w-100 py-2">
-                                                            <i class="bi bi-images"></i> Mở Album Ảnh
-                                                        </button>
-                                                    </div>
+                                                <label for="txtLinkInput" style="display:block; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--ws-bronze); margin-bottom:8px; font-weight:600;">
+                                                    Link thư mục hoặc mã Album Google Drive
+                                                </label>
+                                                <div class="d-flex flex-column flex-sm-row gap-2">
+                                                    <input type="text" name="txtLink" id="txtLinkInput"
+                                                        class="editorial-input"
+                                                        placeholder="https://drive.google.com/drive/folders/..."
+                                                        value="<%= escapeHtml(curId) %>">
+                                                    <button type="submit" name="action" value="view" class="editorial-btn-primary">
+                                                        Mở Album &rarr;
+                                                    </button>
                                                 </div>
                                                 <% if (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) { %>
                                                     <input type="hidden" name="picks" value="<%= escapeHtml(request.getParameter("picks")) %>">
                                                 <% } %>
                                             </form>
                                         </div>
-                                        <div class="editorial-hero-media">
-                                            <img src="assets/images/hero-1.webp" alt="Tuấn Photo Editorial Portrait" loading="eager">
-                                        </div>
+
+                                        <a href="#quy-trinh" class="btn-text-link">
+                                            Xem quy trình chọn ảnh 3 bước &rarr;
+                                        </a>
                                     </div>
-                                </div>
+                                </section>
                             <% } %>
 
                             <% List<ImageModel> list = (List<ImageModel>) request.getAttribute("dsAnh");
                                if (list == null) list = new ArrayList<>();
                                if (!list.isEmpty()) {
                             %>
-                                <!-- Global Data Object for Frontend Logic -->
                                 <script>
                                     var allImagesData = [
                                     <% for (int i = 0; i < list.size(); i++) {
@@ -156,40 +173,40 @@
                                     ];
                                 </script>
 
-                                <!-- Action & Stat Bar -->
-                                <div class="glass-panel mb-3 action-stat-bar">
+                                <!-- Editorial Filter & Action Toolbar (Sharp 0px rectangular buttons) -->
+                                <div class="editorial-card-soft mb-4 action-stat-bar">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <span class="ws-count-pill">
-                                            <i class="bi bi-images me-1"></i><b id="totalImgBadge"><%= list.size() %></b> ảnh
+                                            <i class="bi bi-images"></i><b id="totalImgBadge"><%= list.size() %></b>&nbsp;ảnh
                                         </span>
-                                        <button type="button" class="btn btn-sm btn-editorial-outline" onclick="toggleSelectAll()">
-                                            <i class="bi bi-check-all me-1"></i> Chọn tất cả
+                                        <button type="button" class="filter-pill-btn" onclick="toggleSelectAll()">
+                                            <i class="bi bi-check-all"></i> Chọn tất cả
                                         </button>
-                                        <button type="button" id="btnShowSelected" class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="toggleShowSelectedOnly()">
+                                        <button type="button" id="btnShowSelected" class="btn btn-sm btn-outline-info" onclick="toggleShowSelectedOnly()">
                                             <i class="bi bi-funnel me-1"></i> Xem ảnh đã chọn
                                         </button>
-                                        <button type="button" id="btnShowNoted" class="btn btn-sm btn-outline-warning rounded-pill px-3" onclick="toggleShowNotedOnly()" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
-                                            <i class="bi bi-chat-left-dots-fill me-1"></i> Ảnh có ghi chú <span id="badgeBtnShowNoted" class="badge bg-warning text-dark rounded-pill ms-1" style="display: none;">0</span>
+                                        <button type="button" id="btnShowNoted" class="btn btn-sm btn-outline-warning" onclick="toggleShowNotedOnly()" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
+                                            <i class="bi bi-chat-left-dots me-1"></i> Ảnh có ghi chú <span id="badgeBtnShowNoted" class="badge bg-warning text-dark ms-1" style="display: none;">0</span>
                                         </button>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
-                                        <button type="button" id="btnShare" class="btn btn-sm btn-editorial-outline" onclick="shortenAndCopyLink()">
-                                            <i class="bi bi-share-fill me-1"></i> Chia sẻ link
+                                        <button type="button" id="btnShare" class="filter-pill-btn" onclick="shortenAndCopyLink()">
+                                            <i class="bi bi-share"></i> Chia sẻ link
                                         </button>
                                         <form action="tcController" method="get" class="d-inline m-0">
                                             <input type="hidden" name="txtLink" value="<%= escapeHtml(curId) %>">
                                             <input type="hidden" name="txtFilter" value="<%= escapeHtml(curFilter) %>">
-                                            <button type="submit" name="action" value="download" class="btn-editorial-dark btn-sm text-nowrap">
-                                                <i class="bi bi-cloud-arrow-down-fill"></i> Tải Full ZIP
+                                            <button type="submit" name="action" value="download" class="editorial-btn-primary" style="padding: 9px 16px;">
+                                                <i class="bi bi-file-earmark-zip"></i> Tải Full ZIP
                                             </button>
                                         </form>
                                     </div>
                                 </div>
 
                                 <!-- Picks Banner (?picks=...) -->
-                                <div id="picksBanner" class="glass-panel mb-3 align-items-center justify-content-between gap-2" style="display: none;">
+                                <div id="picksBanner" class="editorial-card-soft mb-4 align-items-center justify-content-between gap-2" style="display: none;">
                                     <div class="d-flex align-items-center gap-2">
-                                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background: var(--ws-bronze); color: #fff; font-size: 15px; flex-shrink: 0;">
+                                        <div class="d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background: var(--ws-bronze); color: #fff; font-size: 15px; flex-shrink: 0;">
                                             <i class="bi bi-bookmark-check-fill"></i>
                                         </div>
                                         <div>
@@ -198,35 +215,35 @@
                                         </div>
                                     </div>
                                     <div class="d-flex gap-2 ms-auto flex-shrink-0 flex-wrap">
-                                        <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-1" onclick="toggleCommentsDrawer()" id="btnBannerViewNotes" style="display: none;" title="Xem ghi chú của khách">
-                                            <i class="bi bi-chat-left-text-fill me-1"></i> Ghi chú (<span id="bannerNotesCount">0</span>)
+                                        <button type="button" class="btn btn-sm btn-outline-warning" onclick="toggleCommentsDrawer()" id="btnBannerViewNotes" style="display: none;" title="Xem ghi chú của khách">
+                                            <i class="bi bi-chat-left-text me-1"></i> Ghi chú (<span id="bannerNotesCount">0</span>)
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-1" onclick="toggleShowNotedOnly()" id="btnBannerFilterNoted" style="display: none;" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
+                                        <button type="button" class="btn btn-sm btn-outline-warning" onclick="toggleShowNotedOnly()" id="btnBannerFilterNoted" style="display: none;" title="Chỉ hiển thị các ảnh có ghi chú dặn dò">
                                             <i class="bi bi-funnel me-1"></i> Lọc ảnh ghi chú
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-editorial-outline" onclick="showAllPhotosFromBanner()" id="btnBannerShowAll" title="Xem tất cả">
-                                            <i class="bi bi-grid-fill me-1"></i> Tất cả
+                                        <button type="button" class="filter-pill-btn" onclick="showAllPhotosFromBanner()" id="btnBannerShowAll" title="Xem tất cả">
+                                            <i class="bi bi-grid"></i> Tất cả
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-editorial-dark" onclick="openOrderModal()">
-                                            <i class="bi bi-pencil-square me-1"></i> Chốt lại
+                                        <button type="button" class="editorial-btn-primary" style="padding: 8px 16px;" onclick="openOrderModal()">
+                                            Chốt lại
                                         </button>
                                     </div>
                                 </div>
 
-                                <!-- Editorial 3:4 Photo Grid -->
-                                <div class="row g-2 g-md-3" id="galleryContainer">
+                                <!-- Sharp 3:4 Editorial Portrait Grid (4 cols desktop / 2 cols mobile) -->
+                                <div class="row g-3 g-md-4" id="galleryContainer">
                                     <div id="noSearchResultMsg" class="col-12 py-5 text-center" style="display: none;">
-                                        <div class="glass-panel p-4 d-inline-block">
-                                            <i class="bi bi-search fs-1 mb-2 d-block" style="color: var(--ws-bronze);"></i>
+                                        <div class="editorial-card p-5 d-inline-block">
+                                            <i class="bi bi-search fs-2 mb-2 d-block" style="color: var(--ws-bronze);"></i>
                                             <h5 class="font-editorial fw-bold" style="color: var(--ws-ink);">Không tìm thấy ảnh phù hợp</h5>
                                             <p class="small mb-0" style="color: var(--ws-muted);">Thử tìm bằng từ khóa hoặc mã số khác.</p>
                                         </div>
                                     </div>
                                     <% for (int i = 0; i < list.size(); i++) {
                                         ImageModel img = list.get(i);
-                                        boolean isAboveFold = (i < 6);
+                                        boolean isAboveFold = (i < 8);
                                     %>
-                                        <div class="col-6 col-md-4 col-lg-2">
+                                        <div class="col-6 col-md-4 col-lg-3">
                                             <div class="photo-card" id="card-<%= i %>"
                                                 data-name="<%= escapeHtml(img.name) %>"
                                                 data-link="<%= escapeHtml(img.link) %>"
@@ -249,7 +266,7 @@
                                                     </div>
 
                                                     <div class="badge-card-note" id="card-note-badge-<%= i %>" style="display: none;" title="Ảnh có ghi chú">
-                                                        <i class="bi bi-chat-left-dots-fill"></i> Ghi chú
+                                                        <i class="bi bi-chat-left-dots"></i> Ghi chú
                                                     </div>
 
                                                     <img src="<%= img.thumbLink %>" class="gallery-img"
@@ -271,7 +288,7 @@
                                 <div class="floating-bar" id="floatingBar">
                                     <div class="selected-info d-flex align-items-center">
                                         <span class="d-none d-sm-inline me-1">Đã chọn:</span>
-                                        <span class="badge rounded-pill px-2 py-1 fw-bold fs-6 me-1" style="background: var(--ws-sand-300); color: var(--ws-ink);" id="selectedCount">0</span>
+                                        <span class="px-2 py-1 fw-bold fs-6 me-1" style="background: var(--ws-sand-300); color: var(--ws-ink);" id="selectedCount">0</span>
                                         <span class="small" style="color: rgba(247, 244, 240, 0.78);">ảnh</span>
                                         <button type="button" class="btn btn-link p-0 ms-2 text-decoration-none" style="color: rgba(247, 244, 240, 0.7);" onclick="clearSelection()" title="Bỏ chọn tất cả">
                                             <i class="bi bi-x-circle-fill" style="font-size: 1rem;"></i>
@@ -279,7 +296,7 @@
                                     </div>
 
                                     <div class="btn-group-actions">
-                                        <button type="button" class="btn btn-sm btn-outline-light btn-icon-mobile rounded-pill" onclick="copyOrSearchString()" title="Sao chép cú pháp Windows Explorer (OR)">
+                                        <button type="button" class="btn btn-sm btn-outline-light btn-icon-mobile" onclick="copyOrSearchString()" title="Sao chép cú pháp Windows Explorer (OR)">
                                             <i class="bi bi-clipboard-check"></i>
                                             <span class="ms-1 d-none d-md-inline">Copy mã OR</span>
                                         </button>
@@ -301,62 +318,105 @@
                                 </div>
 
                             <% } else if (hasCurrentAlbum) { %>
-                                <!-- Retry State when Album ID is valid but Drive API returns empty -->
-                                <div class="glass-panel text-center py-5 px-3">
+                                <div class="editorial-card text-center py-5 px-4">
                                     <div class="mb-3">
-                                        <i class="bi bi-cloud-arrow-down-fill" style="font-size: 48px; color: var(--ws-bronze);"></i>
+                                        <i class="bi bi-cloud-arrow-down" style="font-size: 46px; color: var(--ws-bronze);"></i>
                                     </div>
-                                    <h5 class="font-editorial fw-bold mt-2" style="color: var(--ws-ink);">Chưa tải được danh sách ảnh từ Google Drive</h5>
+                                    <h2 class="font-editorial fs-3 mb-2" style="color: var(--ws-ink);">Chưa tải được danh sách ảnh từ Google Drive</h2>
                                     <p class="mx-auto mb-4" style="max-width: 520px; font-size: 0.94rem; color: var(--ws-muted);">
                                         Hệ thống Google Drive có thể phản hồi chậm hoặc đang khởi động. Vui lòng bấm <b>"Tải lại album ngay"</b> để hệ thống quét lại trực tiếp.
                                     </p>
                                     <div class="d-inline-flex flex-wrap justify-content-center gap-3">
-                                        <a href="tcController?txtLink=<%= escapeHtml(curId) %>&action=view&refresh=true<%= (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) ? "&picks=" + URLEncoder.encode(request.getParameter("picks"), "UTF-8") : "" %>" class="btn-editorial-dark px-4 py-2">
+                                        <a href="tcController?txtLink=<%= escapeHtml(curId) %>&action=view&refresh=true<%= (request.getParameter("picks") != null && !request.getParameter("picks").trim().isEmpty()) ? "&picks=" + URLEncoder.encode(request.getParameter("picks"), "UTF-8") : "" %>" class="editorial-btn-primary">
                                             <i class="bi bi-arrow-clockwise"></i> Tải lại album ngay
                                         </a>
-                                        <a href="/" class="btn-editorial-outline px-4 py-2">
-                                            <i class="bi bi-house"></i> Về trang chủ
+                                        <a href="/" class="editorial-btn-outline">
+                                            Về trang chủ
                                         </a>
                                     </div>
                                 </div>
                             <% } else { %>
-                                <!-- 3-Step Editorial Guide -->
-                                <div class="row g-3 mt-1">
-                                    <div class="col-12 col-md-4">
-                                        <div class="ws-step-card">
-                                            <div class="ws-step-num">BƯỚC 01</div>
-                                            <h6 class="font-editorial fw-bold fs-5 mb-2" style="color: var(--ws-ink);">
-                                                <i class="bi bi-link-45deg me-1" style="color: var(--ws-bronze);"></i> Dán Link Drive
-                                            </h6>
-                                            <p class="small mb-0" style="color: var(--ws-muted);">
-                                                Dán đường link thư mục Google Drive hoặc mã Album do Studio Tuấn Photo gửi cho bạn vào khung phía trên.
+                                <!-- 3-Step Editorial Workflow matching WEB Photo -->
+                                <section class="section-hairline" id="quy-trinh">
+                                    <div class="mb-4">
+                                        <p class="sec-eyebrow">Seamless Delivery</p>
+                                        <h2 class="sec-heading">Quy Trình Chọn &amp; Tải Ảnh 3 Bước</h2>
+                                    </div>
+                                    <div class="workflow-steps-grid">
+                                        <div class="workflow-step-card">
+                                            <div class="sec-eyebrow">Bước 01</div>
+                                            <h3 class="font-editorial mb-2" style="font-size: 1.35rem;">Dán Link Drive</h3>
+                                            <p class="small mb-0" style="color: var(--ws-muted); line-height: 1.7;">
+                                                Dán đường link thư mục Google Drive hoặc mã Album do Studio Tuấn Photo cung cấp vào khung phía trên.
+                                            </p>
+                                        </div>
+                                        <div class="workflow-step-card">
+                                            <div class="sec-eyebrow">Bước 02</div>
+                                            <h3 class="font-editorial mb-2" style="font-size: 1.35rem;">Duyệt &amp; Ghi Chú</h3>
+                                            <p class="small mb-0" style="color: var(--ws-muted); line-height: 1.7;">
+                                                Chạm vào từng bức ảnh để xem lớn độ nét cao, đánh dấu ảnh ưng ý và nhập dặn dò chỉnh sửa ngay bên dưới ảnh.
+                                            </p>
+                                        </div>
+                                        <div class="workflow-step-card">
+                                            <div class="sec-eyebrow">Bước 03</div>
+                                            <h3 class="font-editorial mb-2" style="font-size: 1.35rem;">Chốt Đơn Retouch</h3>
+                                            <p class="small mb-0" style="color: var(--ws-muted); line-height: 1.7;">
+                                                Bấm <b>"Chốt danh sách"</b> để đồng bộ mã ảnh về Studio hoặc gửi nhanh qua Zalo 0388.520.391.
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="col-12 col-md-4">
-                                        <div class="ws-step-card">
-                                            <div class="ws-step-num">BƯỚC 02</div>
-                                            <h6 class="font-editorial fw-bold fs-5 mb-2" style="color: var(--ws-ink);">
-                                                <i class="bi bi-zoom-in me-1" style="color: var(--ws-bronze);"></i> Duyệt &amp; Ghi Chú
-                                            </h6>
-                                            <p class="small mb-0" style="color: var(--ws-muted);">
-                                                Chạm từng ảnh để phóng to kiểm tra nét, đánh dấu ảnh ưng ý và để lại dặn dò retouch ngay dưới ảnh.
-                                            </p>
-                                        </div>
+                                </section>
+                            <% } %>
+                        </main>
+
+                        <!-- Global Editorial Footer matching WEB Photo -->
+                        <footer class="global-footer">
+                            <div class="container">
+                                <div class="tuan-footer-grid">
+                                    <div>
+                                        <div class="brand-wordmark" style="color:#111827; font-size:1.5rem;">TUẤN PHOTO</div>
+                                        <p style="font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:#6b5d4a; margin:6px 0 14px;">
+                                            The House of Portraits · Since 2021
+                                        </p>
+                                        <p style="font-size:0.9rem; color:#4b5563; line-height:1.75; max-width:420px; margin:0;">
+                                            Lưu giữ cảm xúc tinh tế qua từng khung hình chân dung, áo dài và ngoại cảnh. Hậu kỳ chỉn chu, bàn giao nhanh chóng qua Google Drive tốc độ cao.
+                                        </p>
                                     </div>
-                                    <div class="col-12 col-md-4">
-                                        <div class="ws-step-card">
-                                            <div class="ws-step-num">BƯỚC 03</div>
-                                            <h6 class="font-editorial fw-bold fs-5 mb-2" style="color: var(--ws-ink);">
-                                                <i class="bi bi-send-check me-1" style="color: var(--ws-bronze);"></i> Chốt Danh Sách
-                                            </h6>
-                                            <p class="small mb-0" style="color: var(--ws-muted);">
-                                                Bấm <b>"Chốt danh sách"</b> để gửi mã chọn ảnh về Studio hoặc gửi nhanh qua Zalo 0388.520.391.
-                                            </p>
-                                        </div>
+                                    <div>
+                                        <h4 style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:600; color:#6b5d4a; margin-bottom:14px;">Hệ Thống</h4>
+                                        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; font-size:0.9rem;">
+                                            <li><a href="/">Trang chủ lọc ảnh</a></li>
+                                            <li><a href="#quy-trinh">Quy trình 3 bước</a></li>
+                                            <li><a href="https://web-photo-tuan.onrender.com/" target="_blank" rel="noopener">Thư viện Concept Tuấn Photo</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:600; color:#6b5d4a; margin-bottom:14px;">Liên Hệ Studio</h4>
+                                        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; font-size:0.9rem; color:#374151;">
+                                            <li><a href="tel:0388520391"><i class="bi bi-telephone me-2" style="color:#6b5d4a;"></i>0388.520.391 (Hotline / Zalo)</a></li>
+                                            <li><a href="mailto:anhtuan30012005@gmail.com"><i class="bi bi-envelope me-2" style="color:#6b5d4a;"></i>anhtuan30012005@gmail.com</a></li>
+                                            <li><i class="bi bi-geo-alt me-2" style="color:#6b5d4a;"></i>TP. Huế &amp; TP. Hồ Chí Minh</li>
+                                        </ul>
                                     </div>
                                 </div>
-                            <% } %>
+                                <div style="padding-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:11px; color:#6b7280; letter-spacing:0.12em; text-transform:uppercase;">
+                                    <span>&copy; 2026 Tuấn Photo Studio. All rights reserved.</span>
+                                    <span>Editorial Portrait Studio</span>
+                                </div>
+                            </div>
+                        </footer>
+
+                        <!-- Floating Right Contact Stack (Phone + Zalo + Scroll Top matching WEB Photo screenshot) -->
+                        <div class="floating-action-stack">
+                            <a href="tel:0388520391" class="floating-stack-btn" title="Gọi 0388.520.391" aria-label="Gọi hotline">
+                                <i class="bi bi-telephone-fill" style="font-size: 16px;"></i>
+                            </a>
+                            <a href="https://zalo.me/0388520391" target="_blank" rel="noopener" class="floating-stack-btn" title="Nhắn Zalo Studio" aria-label="Nhắn Zalo">
+                                <img src="assets/images/sidebar-zalo.png" alt="Zalo" style="width: 22px; height: 22px; object-fit: contain;">
+                            </a>
+                            <button type="button" class="floating-stack-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Lên đầu trang" aria-label="Lên đầu trang">
+                                <i class="bi bi-arrow-up" style="font-size: 15px;"></i>
+                            </button>
                         </div>
 
                         <!-- ==================================================== -->
@@ -409,11 +469,11 @@
                             </div>
                         </div>
 
-                        <!-- Order Confirmation Modal (Warm Sand Light Surface) -->
+                        <!-- Order Confirmation Modal (Sharp Editorial Surface) -->
                         <div id="orderModal" class="custom-modal-backdrop" onclick="closeOrderModal(event)">
                             <div class="custom-modal-box" onclick="event.stopPropagation()">
                                 <div class="d-flex justify-content-between align-items-center pb-3 mb-3" style="border-bottom: 1px solid var(--ws-divider);">
-                                    <h5 class="m-0 font-editorial fw-bold d-flex align-items-center gap-2 fs-5" style="color: var(--ws-ink);">
+                                    <h5 class="m-0 font-editorial d-flex align-items-center gap-2 fs-4" style="color: var(--ws-ink);">
                                         <i class="bi bi-check2-circle fs-4" style="color: var(--ws-bronze);"></i>
                                         <span id="orderModalTitle">Chốt danh sách ảnh chọn</span>
                                     </h5>
@@ -422,10 +482,10 @@
                                     </button>
                                 </div>
 
-                                <div class="p-3 mb-3 rounded-3" style="background: var(--ws-sand-200); border: 1px solid var(--ws-divider);">
+                                <div class="p-3 mb-3" style="background: var(--ws-sand-200); border: 1px solid var(--ws-divider);">
                                     <div class="d-flex justify-content-between align-items-center mb-1">
                                         <span class="small" style="color: var(--ws-muted);">Tổng số ảnh đã chọn:</span>
-                                        <span class="badge rounded-pill fw-bold px-3 py-1 fs-6" style="background: var(--ws-ink); color: var(--ws-cream);" id="modalSelectedCountBadge">0 ảnh</span>
+                                        <span class="fw-bold px-3 py-1 fs-6" style="background: var(--ws-ink); color: var(--ws-cream);" id="modalSelectedCountBadge">0 ảnh</span>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="small" style="color: var(--ws-muted);">Số ảnh có kèm ghi chú:</span>
@@ -455,23 +515,23 @@
                                             <i class="bi bi-clipboard me-1"></i> Sao chép mã
                                         </button>
                                     </div>
-                                    <div class="p-2 rounded" style="background: var(--ws-sand-200); border: 1px solid var(--ws-divider); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ws-bronze-dark); max-height: 70px; overflow-y: auto;" id="modalOrCodePreview">
+                                    <div class="p-2" style="background: var(--ws-sand-200); border: 1px solid var(--ws-divider); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ws-bronze-dark); max-height: 70px; overflow-y: auto;" id="modalOrCodePreview">
                                         vlam_001 OR vlam_002
                                     </div>
                                 </div>
 
                                 <div class="pt-2 d-flex flex-column gap-2">
-                                    <button type="button" id="btnConfirmOrderSubmit" class="btn-editorial-dark w-100 py-2 fs-6 fw-semibold" onclick="submitOrderConfirmation()">
-                                        <i class="bi bi-send-fill"></i> Xác nhận chốt &amp; Gửi cho Studio
+                                    <button type="button" id="btnConfirmOrderSubmit" class="editorial-btn-primary w-100 py-3" onclick="submitOrderConfirmation()">
+                                        <i class="bi bi-send"></i> Xác nhận chốt &amp; Gửi cho Studio
                                     </button>
-                                    <button type="button" id="btnConfirmZaloSubmit" class="btn-editorial-bronze w-100 py-2" onclick="sendOrderViaZalo()">
-                                        <i class="bi bi-chat-dots-fill"></i> Gửi qua Zalo cho Studio (0388.520.391)
+                                    <button type="button" id="btnConfirmZaloSubmit" class="editorial-btn-outline w-100 py-2" onclick="sendOrderViaZalo()">
+                                        <i class="bi bi-chat-dots"></i> Gửi qua Zalo cho Studio (0388.520.391)
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Floating Notes Button & Drawer -->
+                        <!-- Floating Notes Button & Drawer (Bottom Left so Right Stack stays clean) -->
                         <div id="floatingCommentWrapper" class="floating-comment-wrapper">
                             <button type="button" id="btnFloatingComments" class="btn-floating-comments" onclick="toggleCommentsDrawer()" title="Xem ghi chú &amp; dặn dò của khách">
                                 <i class="bi bi-chat-heart-fill"></i>
@@ -520,15 +580,6 @@
                                 <div id="panelPhotoNotesList" class="panel-notes-list"></div>
                             </div>
                         </div>
-
-                        <script>
-                            window.addEventListener('scroll', function () {
-                                const nav = document.getElementById('editorialNav');
-                                if (nav) {
-                                    nav.classList.toggle('scrolled', window.scrollY > 12);
-                                }
-                            });
-                        </script>
                         <!-- ==================================================== -->
                         <!-- SCRIPTS -->
                         <!-- ==================================================== -->

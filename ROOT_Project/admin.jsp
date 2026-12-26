@@ -9,7 +9,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/css/warm-sand.css?v=5">
+    <link rel="stylesheet" href="assets/css/warm-sand.css?v=6">
 </head>
 
 <body class="warm-sand-body">
@@ -172,7 +172,7 @@
                             </div>
                         </div>
                         <div class="col-md-6 d-flex justify-content-md-end gap-2 flex-wrap">
-                            <select id="orderStatusFilter" class="form-select glass-input w-auto" style="min-width: 215px;" onchange="filterOrders()">
+                            <select id="orderStatusFilter" class="ws-select-clean w-auto" onchange="filterOrders()">
                                 <option value="all">Tất cả trạng thái</option>
                                 <option value="Mới nhận">Mới nhận</option>
                                 <option value="Đang sửa">Đang sửa</option>
